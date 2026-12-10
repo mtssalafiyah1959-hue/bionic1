@@ -9,132 +9,136 @@
   body {
     font-family: 'Georgia', serif; background: #fff; color: #333;
     max-width: 600px; margin: 0 auto; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  .animate-left { opacity: 0; transform: translateX(-80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
-  .animate-right { opacity: 0; transform: translateX(80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+  
+  /* Scroll reveal sederhana */
+  .animate-left { opacity: 0; transform: translateX(-40px); transition: all 0.6s ease; }
+  .animate-right { opacity: 0; transform: translateX(40px); transition: all 0.6s ease; }
   .animate-visible { opacity: 1; transform: translateX(0); }
   .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; }
   .delay-3 { transition-delay: 0.3s; } .delay-4 { transition-delay: 0.4s; }
 
   .logo-container { width: 100%; padding: 20px; text-align: center; }
-  .logo-container img { max-width: 300px; width: 100%; border: none; padding: 0; }
-  .main-title { padding: 10px 20px 20px; font-size: 2.2em; font-weight: bold; line-height: 1.2; color: #222; }
-  .blue-banner { background: #2a2d7a; color: #fff; padding: 20px 25px; font-style: italic; font-size: 1.1em; line-height: 1.5; }
+  .logo-container img { max-width: 250px; width: 100%; border: none; padding: 0; }
+  .main-title { padding: 10px 20px 20px; font-size: 2em; font-weight: bold; line-height: 1.2; color: #222; }
+  .blue-banner { background: #2a2d7a; color: #fff; padding: 18px 22px; font-style: italic; font-size: 1em; line-height: 1.5; }
 
+  /* ===== VIDEO CAROUSEL - RINGAN ===== */
   .video-carousel {
-    position: relative; height: 340px; padding: 10px 15px; overflow: hidden;
-    background: linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%); border-radius: 12px; margin: 0 10px;
+    position: relative; height: 300px; padding: 10px; overflow: hidden;
+    background: #f5f5f5; border-radius: 10px; margin: 0 10px;
+    /* Containment: isolasi rendering agar tidak mempengaruhi elemen lain */
+    contain: layout style;
   }
+  
   .video-item {
-    position: absolute; cursor: pointer; overflow: hidden; border-radius: 8px; background: #111;
+    position: absolute; cursor: pointer; overflow: hidden; border-radius: 6px; background: #111;
     display: flex; align-items: center; justify-content: center;
-    transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1),
-      width .7s cubic-bezier(.4,0,.2,1), height .7s cubic-bezier(.4,0,.2,1),
-      opacity .5s ease, transform .7s cubic-bezier(.4,0,.2,1), box-shadow .4s ease;
+    /* Hanya transisi yang dibutuhkan */
+    transition: left .5s ease, top .5s ease, width .5s ease, height .5s ease, opacity .4s ease;
+    /* Containment untuk performa */
+    contain: layout style paint;
   }
   .video-item video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   
-  .video-item.slot-3 { z-index:1; box-shadow:2px 2px 8px rgba(0,0,0,.15); opacity:.75; }
-  .video-item.slot-2 { z-index:2; box-shadow:3px 3px 12px rgba(0,0,0,.2); opacity:.9; }
-  .video-item.slot-1 { z-index:3; box-shadow:5px 5px 20px rgba(0,0,0,.3); opacity:1; border:3px solid #f5d800; }
+  /* Tanpa box-shadow besar, tanpa blur */
+  .video-item.slot-3 { z-index:1; opacity:.7; border: 1px solid #ddd; }
+  .video-item.slot-2 { z-index:2; opacity:.85; border: 1px solid #aaa; }
+  .video-item.slot-1 { z-index:3; opacity:1; border: 2px solid #f5d800; }
   
-  /* ✅ VIDEO EXIT: Fade + Blur di tempatnya (tidak geser, tidak menindih) */
+  /* Animasi exit: HANYA opacity + scale (tanpa blur!) */
   .video-item.exiting { 
-    animation: exitFade .5s ease-out forwards !important; 
-    z-index:10 !important; /* Di atas sementara, tapi cepat fade */
-    transition:none !important; 
-    pointer-events: none;
+    animation: exitSimple .4s ease-out forwards !important; 
+    z-index:4 !important;
+    transition: none !important; 
   }
-  @keyframes exitFade { 
-    0%{opacity:1;transform:scale(1);filter:blur(0);} 
-    100%{opacity:0;transform:scale(.9);filter:blur(8px);} 
-  }
-  
-  /* ✅ VIDEO NAIK KE SLOT-1: Grow animation */
-  .video-item.growing { 
-    animation: growUp .6s cubic-bezier(.34,1.56,.64,1); 
-    z-index:5 !important; /* Di atas video exit yang sedang fade */
-  }
-  @keyframes growUp { 
-    0%{transform:scale(.95);filter:brightness(1);} 
-    50%{transform:scale(1.03);filter:brightness(1.1);} 
-    100%{transform:scale(1);filter:brightness(1);} 
+  @keyframes exitSimple { 
+    0%{opacity:1;transform:scale(1);} 
+    100%{opacity:0;transform:scale(.95);} 
   }
   
-  /* ✅ VIDEO BARU MASUK: Dari belakang */
   .video-item.entering { 
-    animation: enterBack .7s cubic-bezier(.4,0,.2,1) forwards;
-    z-index:0 !important; /* Paling belakang */
+    animation: enterSimple .5s ease forwards;
+    z-index:0 !important;
   }
-  @keyframes enterBack { 
-    0%{opacity:0;transform:translate(-40px,30px) scale(.85);} 
-    100%{opacity:.75;transform:translate(0,0) scale(1);} 
+  @keyframes enterSimple { 
+    0%{opacity:0;transform:translate(-30px,20px) scale(.9);} 
+    100%{opacity:.7;transform:translate(0,0) scale(1);} 
   }
   
+  .video-item.growing { 
+    animation: growSimple .5s ease; 
+    z-index:5 !important;
+  }
+  @keyframes growSimple { 
+    0%{transform:scale(.95);} 
+    100%{transform:scale(1);} 
+  }
+
+  /* Shine sederhana */
   .video-item.slot-1::after { 
     content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); 
-    animation:shine 1.5s ease-in-out; pointer-events:none; 
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); 
+    animation:shine 1.2s ease-in-out; pointer-events:none; 
   }
   @keyframes shine { 0%{left:-100%;} 100%{left:100%;} }
 
-  .paused-badge { position:absolute; top:8px; right:8px; background:rgba(201,42,42,.95); color:#fff;
-    padding:4px 12px; border-radius:20px; font-size:.75em; font-weight:bold; letter-spacing:1px; z-index:20;
-    display:none; animation:pulse 1.2s ease-in-out infinite; pointer-events:none; }
-  .paused-badge.show { display:flex; align-items:center; gap:5px; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.7;transform:scale(.95);} }
+  .paused-badge { position:absolute; top:6px; right:6px; background:#c92a2a; color:#fff;
+    padding:3px 10px; border-radius:15px; font-size:.7em; font-weight:bold; z-index:20;
+    display:none; pointer-events:none; }
+  .paused-badge.show { display:block; }
+  
   .play-overlay { position:absolute; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:5; pointer-events:none; }
   .play-overlay.show { display:flex; }
-  .play-overlay svg { width:60px; height:60px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+  .play-overlay svg { width:50px; height:50px; }
 
-  .video-controls { display:flex; justify-content:center; align-items:center; gap:15px; padding:10px 30px 15px; }
-  .arrow-btn, .pause-btn { width:45px; height:45px; border-radius:50%; background:#f5d800; border:none;
-    font-size:1.5em; cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition:transform .2s, background .3s; color:#222; }
-  .arrow-btn:hover, .pause-btn:hover { transform:scale(1.1); }
-  .pause-btn { background:#2a2d7a; color:#fff; width:55px; height:55px; box-shadow:0 4px 12px rgba(42,45,122,.4); }
-  .pause-btn.paused { background:#c92a2a; box-shadow:0 4px 12px rgba(201,42,42,.5); animation:pulse 1.5s ease-in-out infinite; }
-  .pause-btn svg { width:22px; height:22px; }
+  .video-controls { display:flex; justify-content:center; align-items:center; gap:12px; padding:8px 20px 12px; }
+  .arrow-btn, .pause-btn { width:40px; height:40px; border-radius:50%; background:#f5d800; border:none;
+    font-size:1.3em; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#222; }
+  .pause-btn { background:#2a2d7a; color:#fff; width:48px; height:48px; }
+  .pause-btn.paused { background:#c92a2a; }
+  .pause-btn svg { width:20px; height:20px; }
 
-  .daftar-btn { display:inline-block; background:#f5d800; color:#222; padding:12px 30px; border-radius:30px;
-    font-style:italic; font-size:1.2em; font-weight:bold; margin:10px 20px; cursor:pointer; border:none; }
-  .history-section { background:#2a2d7a; color:#fff; padding:25px; font-style:italic; font-size:1.05em; line-height:1.6; }
-  .curriculum-section { padding:25px; font-style:italic; font-size:1.05em; line-height:1.7; color:#333; }
+  .daftar-btn { display:inline-block; background:#f5d800; color:#222; padding:10px 25px; border-radius:25px;
+    font-style:italic; font-size:1.1em; font-weight:bold; margin:10px 20px; cursor:pointer; border:none; }
+  .history-section { background:#2a2d7a; color:#fff; padding:20px; font-style:italic; font-size:1em; line-height:1.6; }
+  .curriculum-section { padding:20px; font-style:italic; font-size:1em; line-height:1.7; color:#333; }
 
-  .countdown-container { background:#f8f9fa; border-radius:12px; padding:20px; margin:20px 20px 10px; text-align:center; border:2px solid #e9ecef; }
-  .countdown-label { font-size:.9em; color:#666; margin-bottom:10px; font-style:italic; }
-  .countdown-timer { display:flex; justify-content:center; gap:15px; font-family:'Courier New', monospace; }
-  .time-box { display:flex; flex-direction:column; align-items:center; min-width:60px; }
-  .time-value { font-size:2em; font-weight:bold; color:#2a2d7a; background:#fff; padding:8px 12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.1); min-width:50px; }
-  .time-label { font-size:.75em; color:#888; margin-top:5px; text-transform:uppercase; letter-spacing:1px; }
-  .colon { font-size:2em; font-weight:bold; color:#2a2d7a; align-self:flex-start; margin-top:8px; animation:blink 1s infinite; }
-  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  /* Countdown sederhana */
+  .countdown-container { background:#f8f9fa; border-radius:10px; padding:15px; margin:15px 15px 10px; text-align:center; border:1px solid #e0e0e0; }
+  .countdown-label { font-size:.85em; color:#666; margin-bottom:8px; font-style:italic; }
+  .countdown-timer { display:flex; justify-content:center; gap:8px; font-family:monospace; }
+  .time-box { display:flex; flex-direction:column; align-items:center; min-width:50px; }
+  .time-value { font-size:1.6em; font-weight:bold; color:#2a2d7a; background:#fff; padding:6px 8px; border-radius:6px; min-width:45px; }
+  .time-label { font-size:.7em; color:#888; margin-top:3px; text-transform:uppercase; }
+  .colon { font-size:1.6em; font-weight:bold; color:#2a2d7a; margin-top:6px; }
 
-  .photo-carousel-container { position:relative; padding:10px 15px 20px; overflow:hidden; }
-  .photo-carousel { position:relative; width:280px; height:280px; margin:0 auto; border-radius:12px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.15); background:#f5f5f5; }
+  /* Photo carousel sederhana */
+  .photo-carousel-container { position:relative; padding:10px 15px 15px; }
+  .photo-carousel { position:relative; width:260px; height:260px; margin:0 auto; border-radius:10px; overflow:hidden; background:#f5f5f5; border:1px solid #ddd; }
   .photo-item { position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
   .photo-item img { width:100%; height:100%; object-fit:cover; }
-  .photo-item.exiting { animation:photoExit .6s cubic-bezier(.4,0,1,1) forwards; z-index:2; }
-  @keyframes photoExit { 0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:scale(.8) rotate(-5deg);filter:blur(3px);} }
-  .photo-item.entering { animation:photoEnter .6s cubic-bezier(.4,0,.2,1) forwards; z-index:3; }
-  @keyframes photoEnter { 0%{opacity:0;transform:scale(1.1) rotate(3deg);filter:blur(2px);} 100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} }
-  .photo-counter { position:absolute; bottom:12px; right:12px; background:rgba(42,45,122,.9); color:#fff; padding:6px 14px; border-radius:20px; font-size:.85em; font-weight:bold; z-index:10; backdrop-filter:blur(10px); }
-  .photo-arrows { display:flex; justify-content:center; gap:15px; padding:15px 0 20px; }
+  .photo-item.exiting { animation:photoExit .5s ease forwards; z-index:2; }
+  @keyframes photoExit { 0%{opacity:1;transform:scale(1);} 100%{opacity:0;transform:scale(.9);} }
+  .photo-item.entering { animation:photoEnter .5s ease forwards; z-index:3; }
+  @keyframes photoEnter { 0%{opacity:0;transform:scale(1.05);} 100%{opacity:1;transform:scale(1);} }
+  .photo-counter { position:absolute; bottom:8px; right:8px; background:#2a2d7a; color:#fff; padding:4px 10px; border-radius:15px; font-size:.8em; font-weight:bold; z-index:10; }
+  .photo-arrows { display:flex; justify-content:center; gap:12px; padding:10px 0 15px; }
 
-  .info-buttons { display:flex; flex-direction:column; gap:12px; padding:10px 20px 25px; }
-  .info-btn { background:#f5d800; color:#222; padding:16px 25px; border-radius:30px; font-style:italic; font-size:1.1em; font-weight:bold; border:none; cursor:pointer; text-align:left; transition:transform .2s; }
-  .info-btn:hover { transform:scale(1.02); }
-  .social-icons { display:flex; justify-content:center; gap:20px; padding:10px 20px 30px; }
-  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; overflow:hidden; background:#fff; border:1px solid #eee; }
-  .social-icons a:hover { transform:scale(1.15); }
-  .social-icons img { width:100%; height:100%; object-fit:contain; padding:5px; }
+  .info-buttons { display:flex; flex-direction:column; gap:10px; padding:10px 20px 20px; }
+  .info-btn { background:#f5d800; color:#222; padding:14px 20px; border-radius:25px; font-style:italic;
+    font-size:1em; font-weight:bold; border:none; cursor:pointer; text-align:left; }
+  
+  .social-icons { display:flex; justify-content:center; gap:15px; padding:10px 20px 25px; }
+  .social-icons a { display:flex; align-items:center; justify-content:center; width:45px; height:45px; border-radius:10px; overflow:hidden; background:#fff; border:1px solid #eee; }
+  .social-icons img { width:100%; height:100%; object-fit:contain; padding:4px; }
 
   @media (max-width:400px) {
     .photo-carousel { width:220px; height:220px; }
-    .main-title { font-size:1.7em; }
-    .time-value { font-size:1.5em; padding:5px 8px; min-width:40px; }
-    .colon { font-size:1.5em; margin-top:5px; }
-    .countdown-timer { gap:8px; }
+    .main-title { font-size:1.6em; }
+    .time-value { font-size:1.3em; padding:4px 6px; min-width:38px; }
+    .video-carousel { height: 260px; }
   }
 </style>
 </head>
@@ -151,19 +155,16 @@
 </div>
 
 <div class="video-carousel animate-left delay-1" id="videoCarousel">
-  <div class="paused-badge" id="pausedBadge">
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-    PAUSED
-  </div>
+  <div class="paused-badge" id="pausedBadge">⏸ PAUSED</div>
 </div>
 
 <div class="video-controls">
-  <button class="arrow-btn" onclick="prevVideo()" aria-label="Sebelumnya">&#8592;</button>
-  <button class="pause-btn" id="pauseBtn" onclick="togglePause()" aria-label="Pause/Play">
+  <button class="arrow-btn" onclick="prevVideo()">&#8592;</button>
+  <button class="pause-btn" id="pauseBtn" onclick="togglePause()">
     <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
     <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg>
   </button>
-  <button class="arrow-btn" onclick="nextVideo()" aria-label="Berikutnya">&#8594;</button>
+  <button class="arrow-btn" onclick="nextVideo()">&#8594;</button>
 </div>
 
 <button class="daftar-btn animate-right delay-2">Daftar Olimpiade</button>
@@ -195,12 +196,12 @@
 </div>
 
 <div class="photo-arrows">
-  <button class="arrow-btn" onclick="prevPhoto()" aria-label="Foto Sebelumnya">&#8592;</button>
-  <button class="pause-btn" id="photoPauseBtn" onclick="togglePhotoPause()" aria-label="Pause Foto" style="width:45px;height:45px;">
+  <button class="arrow-btn" onclick="prevPhoto()">&#8592;</button>
+  <button class="pause-btn" id="photoPauseBtn" onclick="togglePhotoPause()" style="width:40px;height:40px;">
     <svg id="photoPauseIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
     <svg id="photoPlayIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg>
   </button>
-  <button class="arrow-btn" onclick="nextPhoto()" aria-label="Foto Berikutnya">&#8594;</button>
+  <button class="arrow-btn" onclick="nextPhoto()">&#8594;</button>
 </div>
 
 <div class="info-buttons">
@@ -210,28 +211,22 @@
 </div>
 
 <div class="social-icons">
-  <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/9d22c9bbafc5d6cde2858c982c3cb6e5.jpg" alt="WhatsApp">
-  </a>
-  <a href="https://www.instagram.com/mts_salafiyah_bidayatulhidayah?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/ig.png" alt="Instagram">
-  </a>
-  <a href="https://www.tiktok.com/@mts_salafiyah.moj?is_from_webapp=1&sender_device=pc" aria-label="TikTok" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/tik.png" alt="TikTok">
-  </a>
-  <a href="https://www.threads.com/@mts_salafiyah_bidayatulhidayah" aria-label="Threads" target="_blank" rel="noopener">
-    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/unnamed.png" alt="Threads">
-  </a>
+  <a href="#" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/9d22c9bbafc5d6cde2858c982c3cb6e5.jpg" alt="WA"></a>
+  <a href="https://www.instagram.com/mts_salafiyah_bidayatulhidayah" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/ig.png" alt="IG"></a>
+  <a href="https://www.tiktok.com/@mts_salafiyah.moj" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/tik.png" alt="TT"></a>
+  <a href="https://www.threads.com/@mts_salafiyah_bidayatulhidayah" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/unnamed.png" alt="Threads"></a>
 </div>
 
 <script>
+// ===== SCROLL REVEAL =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('animate-visible'); observer.unobserve(entry.target); }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.1 });
 document.querySelectorAll('.animate-left, .animate-right').forEach(el => observer.observe(el));
 
+// ===== COUNTDOWN =====
 function updateCountdown() {
   const target = new Date('2027-01-16T07:00:00').getTime();
   const now = Date.now();
@@ -245,6 +240,7 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
+// ===== VIDEO CAROUSEL - OPTIMASI BERAT =====
 const videoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
@@ -253,7 +249,9 @@ const videoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'
 ];
 
+// 💾 Simpan waktu terakhir, tapi JANGAN preload semua
 const videoState = videoFiles.map(() => ({ currentTime: 0 }));
+
 const VID_DUR = 2000;
 let head = 0;
 const vLen = () => videoFiles.length;
@@ -270,8 +268,8 @@ const pausedBadge = document.getElementById('pausedBadge');
 function getSlotPositions() {
   const cw = container.clientWidth, ch = container.clientHeight;
   const m = cw < 400;
-  const bW = m?140:180, bH = m?180:230, oX = m?50:70, oY = m?35:50;
-  const s3 = { width:bW*.85, height:bH*.85, left:20, top:ch-bH*.85-20 };
+  const bW = m?130:170, bH = m?170:220, oX = m?45:60, oY = m?30:45;
+  const s3 = { width:bW*.85, height:bH*.85, left:15, top:ch-bH*.85-15 };
   const s2 = { width:bW*.95, height:bH*.95, left:s3.left+oX, top:s3.top-oY };
   const s1 = { width:bW, height:bH, left:s2.left+oX, top:s2.top-oY };
   return {1:s1,2:s2,3:s3};
@@ -287,12 +285,16 @@ function createVideoElement(fileIndex, slot, animClass='') {
   const v = document.createElement('video');
   v.src = videoFiles[fileIndex];
   v.muted = true; v.loop = true; v.playsInline = true;
-  v.preload = 'auto';
   
+  // ✅ OPTIMASI: preload='none' untuk slot 2 & 3 (hemat bandwidth)
+  // Hanya slot-1 yang preload='metadata'
+  v.preload = slot === 1 ? 'metadata' : 'none';
+  
+  // Restore waktu terakhir
   const state = videoState[fileIndex];
   if (state.currentTime > 0) {
     v.addEventListener('loadedmetadata', () => {
-      v.currentTime = state.currentTime;
+      try { v.currentTime = state.currentTime; } catch(e){}
     }, { once: true });
   }
   
@@ -343,6 +345,7 @@ function renderVideos(withAnimation=false) {
     const v=main.el.querySelector('video');
     if(v) { if (isPaused) v.pause(); else v.play().catch(()=>{}); }
   }
+  // ✅ Pause video di slot 2 & 3 untuk hemat CPU
   activeItems.filter(a=>a.slot!==1).forEach(a=>{
     const v=a.el.querySelector('video'); if(v) v.pause();
   });
@@ -356,18 +359,15 @@ function advanceCarousel(force=false) {
   const s2 = activeItems.find(a=>a.slot===2);
   const s3 = activeItems.find(a=>a.slot===3);
   
-  // ✅ Video di slot-2 naik ke slot-1 dengan animasi grow
   if (s2) {
     s2.el.classList.remove('slot-2'); s2.el.classList.add('slot-1');
     s2.el.style.left=pos[1].left+'px'; s2.el.style.top=pos[1].top+'px';
     s2.el.style.width=pos[1].width+'px'; s2.el.style.height=pos[1].height+'px';
-    s2.el.style.zIndex = '5'; // Di atas video exit
+    s2.el.style.zIndex = '5';
     s2.el.classList.add('growing');
     s2.slot=1;
     const v=s2.el.querySelector('video'); if(v&&!isPaused) v.play().catch(()=>{});
   }
-  
-  // ✅ Video di slot-3 naik ke slot-2
   if (s3) {
     s3.el.classList.remove('slot-3'); s3.el.classList.add('slot-2');
     s3.el.style.left=pos[2].left+'px'; s3.el.style.top=pos[2].top+'px';
@@ -376,26 +376,24 @@ function advanceCarousel(force=false) {
     s3.slot=2;
   }
   
-  // ✅ Video di slot-1 FADE OUT di tempatnya (tidak geser, tidak menindih)
   if (s1) {
     const v = s1.el.querySelector('video');
     if (v && !isNaN(v.currentTime)) {
       videoState[s1.fileIndex].currentTime = v.currentTime;
     }
-    v?.pause();
-    s1.el.style.zIndex = '10'; // Sementara di atas, tapi cepat fade
+    if(v) v.pause();
+    s1.el.style.zIndex = '4';
     s1.el.classList.add('exiting');
   }
   
   head = (head + 1) % vLen();
   const newIdx = (head + 2) % vLen();
   const newItem = createVideoElement(newIdx, 3, 'entering');
-  newItem.style.zIndex = '0'; // Paling belakang
+  newItem.style.zIndex = '0';
   container.appendChild(newItem);
   const temp = activeItems.filter(a=>a.slot!==1);
   temp.push({el:newItem, fileIndex:newIdx, slot:3});
   
-  // ✅ Setelah animasi exit selesai (0.5s), hapus video exit
   setTimeout(()=>{
     if (s1) s1.el.remove();
     temp.forEach(a=>{
@@ -405,7 +403,7 @@ function advanceCarousel(force=false) {
       else if (a.slot===3) a.el.style.zIndex = '1';
     });
     activeItems = temp; isAnimating = false;
-  }, 500);
+  }, 400);
 }
 
 function startRotation() {
@@ -446,6 +444,7 @@ function nextVideo() { advanceCarousel(true); resetRotationTimer(); }
 function prevVideo() { if(isAnimating)return; head=(head-1+vLen())%vLen(); renderVideos(true); resetRotationTimer(); }
 let rT; window.addEventListener('resize', ()=>{ clearTimeout(rT); rT=setTimeout(()=>renderVideos(false),200); });
 
+// ===== PHOTO CAROUSEL =====
 const photoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/1.jpg',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/2.jpg',
@@ -480,7 +479,7 @@ function advancePhoto(dir=1){
   const cur=photoContainer.querySelector('.photo-item'); if(cur)cur.classList.add('exiting');
   pIdx=(pIdx+dir+pLen())%pLen();
   photoContainer.appendChild(createPhotoElement(pIdx,'entering'));
-  setTimeout(()=>{ if(cur)cur.remove(); pAnim=false; },600);
+  setTimeout(()=>{ if(cur)cur.remove(); pAnim=false; },500);
   updatePhotoCounter();
 }
 function startPhotoRotation(){ if(pPaused)return; pStart=Date.now(); clearTimeout(pTimer); pTimer=setTimeout(()=>{advancePhoto(1);pRem=PH_DUR;startPhotoRotation();},pRem); }
