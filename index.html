@@ -33,14 +33,16 @@
       opacity .5s ease, transform .7s cubic-bezier(.4,0,.2,1), box-shadow .4s ease;
   }
   .video-item video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  
+  /* Z-index normal untuk slot */
   .video-item.slot-3 { z-index:1; box-shadow:2px 2px 8px rgba(0,0,0,.15); opacity:.75; }
   .video-item.slot-2 { z-index:2; box-shadow:3px 3px 12px rgba(0,0,0,.2); opacity:.9; }
   .video-item.slot-1 { z-index:3; box-shadow:5px 5px 20px rgba(0,0,0,.3); opacity:1; border:3px solid #f5d800; }
   
-  /* ✅ ANIMASI KELUAR - DIPAKAI SEMUA VIDEO */
+  /* ✅ ANIMASI EXIT - Z-INDEX PALING TINGGI (tidak tertindih) */
   .video-item.exiting { 
     animation: exitDiagonal .7s cubic-bezier(.4,0,1,1) forwards !important; 
-    z-index:4 !important; 
+    z-index:100 !important; /* Paling atas, tidak tertindih video lain */
     transition:none !important; 
   }
   @keyframes exitDiagonal { 
@@ -48,7 +50,11 @@
     100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} 
   }
   
-  .video-item.entering { animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards; }
+  /* ✅ ANIMASI ENTER - Z-INDEX PALING RENDAH (muncul dari belakang) */
+  .video-item.entering { 
+    animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards;
+    z-index:0 !important; /* Paling bawah, di belakang semua video */
+  }
   @keyframes enterDiagonal { 
     0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 
     100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} 
@@ -57,7 +63,6 @@
   .video-item.growing { animation: growPop .6s cubic-bezier(.34,1.56,.64,1); z-index:10 !important; }
   @keyframes growPop { 0%{transform:scale(.95);filter:brightness(1.2);} 50%{transform:scale(1.06);} 100%{transform:scale(1);} }
   
-  /* Shine effect saat jadi utama */
   .video-item.slot-1::after { 
     content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); 
@@ -234,20 +239,19 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// ===== VIDEO CAROUSEL - DIPERBAIKI =====
+// ===== VIDEO CAROUSEL - 5 VIDEO =====
 const videoFiles = [
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',  // index 0
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',  // index 1
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/4.mp4',  // index 2
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',  // index 3
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'   // index 4
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/4.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'
 ];
 
-// 💾 Simpan state setiap video (posisi detik terakhir)
 const videoState = videoFiles.map(() => ({ currentTime: 0 }));
 
 const VID_DUR = 2000;
-let head = 0;  // head=0 → slot1 = videoFiles[0] = 2.mp4
+let head = 0;
 const vLen = () => videoFiles.length;
 let activeItems = [];
 let isAnimating = false, isPaused = false, isHovering = false, userPaused = false;
@@ -281,7 +285,6 @@ function createVideoElement(fileIndex, slot, animClass='') {
   v.muted = true; v.loop = true; v.playsInline = true;
   v.preload = 'auto';
   
-  // 🎯 RESTORE: Lanjutkan dari detik terakhir
   const state = videoState[fileIndex];
   if (state.currentTime > 0) {
     v.addEventListener('loadedmetadata', () => {
@@ -322,10 +325,9 @@ function renderVideos(withAnimation=false) {
   container.appendChild(pausedBadge);
   activeItems = [];
   
-  // ✅ PERBAIKAN: slot1 = head, slot2 = head+1, slot3 = head+2
   for (let i=0;i<3;i++) {
-    const slot = 3 - i;  // 3, 2, 1
-    const fileIndex = (head + i) % vLen();  // head, head+1, head+2
+    const slot = 3 - i;
+    const fileIndex = (head + i) % vLen();
     const anim = withAnimation && slot===3 ? 'entering' : '';
     const el = createVideoElement(fileIndex, slot, anim);
     container.appendChild(el);
@@ -350,40 +352,56 @@ function advanceCarousel(force=false) {
   const s2 = activeItems.find(a=>a.slot===2);
   const s3 = activeItems.find(a=>a.slot===3);
   
+  // ✅ Video di slot-2 naik ke slot-1 (tapi di bawah video yang exit)
   if (s2) {
     s2.el.classList.remove('slot-2'); s2.el.classList.add('slot-1');
     s2.el.style.left=pos[1].left+'px'; s2.el.style.top=pos[1].top+'px';
     s2.el.style.width=pos[1].width+'px'; s2.el.style.height=pos[1].height+'px'; s2.slot=1;
+    // Z-index sementara di bawah video exiting
+    s2.el.style.zIndex = '2';
     const v=s2.el.querySelector('video'); if(v&&!isPaused) v.play().catch(()=>{});
   }
+  
+  // ✅ Video di slot-3 naik ke slot-2
   if (s3) {
     s3.el.classList.remove('slot-3'); s3.el.classList.add('slot-2');
     s3.el.style.left=pos[2].left+'px'; s3.el.style.top=pos[2].top+'px';
     s3.el.style.width=pos[2].width+'px'; s3.el.style.height=pos[2].height+'px'; s3.slot=2;
+    s3.el.style.zIndex = '1';
   }
   
-  // 💾 SIMPAN posisi detik video yang keluar
+  // ✅ SIMPAN posisi video yang keluar
   if (s1) {
     const v = s1.el.querySelector('video');
     if (v && !isNaN(v.currentTime)) {
       videoState[s1.fileIndex].currentTime = v.currentTime;
     }
     v?.pause();
+    // ✅ Z-index paling tinggi agar tidak tertindih
+    s1.el.style.zIndex = '100';
   }
   
-  head = (head + 1) % vLen();  // ✅ Geser ke video berikutnya
+  head = (head + 1) % vLen();
   const newIdx = (head + 2) % vLen();
   const newItem = createVideoElement(newIdx, 3, 'entering');
+  // ✅ Video baru masuk dari belakang (z-index 0)
+  newItem.style.zIndex = '0';
   container.appendChild(newItem);
   const temp = activeItems.filter(a=>a.slot!==1);
   temp.push({el:newItem, fileIndex:newIdx, slot:3});
   
   setTimeout(()=>{
-    // ✅ SEMUA video yang keluar dapat animasi exiting
+    // ✅ Video yang exit mendapat animasi
     if (s1) s1.el.classList.add('exiting');
     setTimeout(()=>{
       if (s1) s1.el.remove();
       temp.forEach(a=>a.el.classList.remove('entering'));
+      // Reset z-index ke normal
+      temp.forEach(a=>{
+        if (a.slot===1) a.el.style.zIndex = '3';
+        else if (a.slot===2) a.el.style.zIndex = '2';
+        else if (a.slot===3) a.el.style.zIndex = '1';
+      });
       activeItems = temp; isAnimating = false;
     }, 700);
   }, 50);
