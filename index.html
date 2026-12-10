@@ -10,6 +10,7 @@
     font-family: 'Georgia', serif; background: #fff; color: #333;
     max-width: 600px; margin: 0 auto; overflow-x: hidden;
   }
+  
   /* ===== SCROLL REVEAL ===== */
   .animate-left { opacity: 0; transform: translateX(-80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
   .animate-right { opacity: 0; transform: translateX(80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
@@ -19,7 +20,11 @@
 
   /* ===== LAYOUT ===== */
   .logo-container { width: 100%; padding: 20px; text-align: center; }
-  .logo-container img { max-width: 300px; width: 100%; border: 2px solid #333; padding: 10px; }
+  .logo-container img { 
+    max-width: 300px; width: 100%; 
+    /* Border dan padding dihapus sesuai permintaan */
+    padding: 0; border: none; 
+  }
   .main-title { padding: 10px 20px 20px; font-size: 2.2em; font-weight: bold; line-height: 1.2; color: #222; }
   .blue-banner { background: #2a2d7a; color: #fff; padding: 20px 25px; font-style: italic; font-size: 1.1em; line-height: 1.5; }
 
@@ -47,11 +52,6 @@
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); animation:shine 1.5s ease-in-out; pointer-events:none; }
   @keyframes shine { 0%{left:-100%;} 100%{left:100%;} }
 
-  /* ===== PROGRESS BAR ===== */
-  .progress-wrapper { width:260px; height:4px; background:#e0e0e0; border-radius:2px; margin:12px auto 0; overflow:hidden; }
-  .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#f5d800,#2a2d7a); border-radius:2px; transition:width .1s linear; }
-  .progress-wrapper.paused .progress-bar { background:linear-gradient(90deg,#ff6b6b,#c92a2a); }
-
   .paused-badge { position:absolute; top:8px; right:8px; background:rgba(201,42,42,.95); color:#fff;
     padding:4px 12px; border-radius:20px; font-size:.75em; font-weight:bold; letter-spacing:1px; z-index:20;
     display:none; animation:pulse 1.2s ease-in-out infinite; pointer-events:none; }
@@ -75,7 +75,61 @@
     font-style:italic; font-size:1.2em; font-weight:bold; margin:10px 20px; cursor:pointer; border:none; }
   .history-section { background:#2a2d7a; color:#fff; padding:25px; font-style:italic; font-size:1.05em; line-height:1.6; }
   .curriculum-section { padding:25px; font-style:italic; font-size:1.05em; line-height:1.7; color:#333; }
-  .champion-title { padding:10px 25px 15px; font-style:italic; font-size:1.3em; color:#333; }
+  .champion-title { padding:10px 25px 15px; font-style:italic; font-size:1.3em; color: #333; text-align: center;}
+
+  /* ===== COUNTDOWN TIMER ===== */
+  .countdown-container {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 20px 10px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+  }
+  .countdown-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-family: 'Courier New', monospace;
+  }
+  .time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+  }
+  .time-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2a2d7a;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-width: 50px;
+  }
+  .time-label {
+    font-size: 0.75em;
+    color: #888;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .colon {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2a2d7a;
+    align-self: flex-start;
+    margin-top: 8px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
   /* ===== PHOTO CAROUSEL ===== */
   .photo-carousel-container { position:relative; padding:10px 15px 20px; overflow:hidden; }
@@ -89,30 +143,34 @@
   @keyframes photoEnter { 0%{opacity:0;transform:scale(1.1) rotate(3deg);filter:blur(2px);} 100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} }
   .photo-counter { position:absolute; bottom:12px; right:12px; background:rgba(42,45,122,.9); color:#fff;
     padding:6px 14px; border-radius:20px; font-size:.85em; font-weight:bold; z-index:10; backdrop-filter:blur(10px); }
-  .photo-progress-wrapper { width:280px; height:4px; background:#e0e0e0; border-radius:2px; margin:12px auto 0; overflow:hidden; }
-  .photo-progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#f5d800,#2a2d7a); border-radius:2px; transition:width .1s linear; }
-  .photo-progress-wrapper.paused .photo-progress-bar { background:linear-gradient(90deg,#ff6b6b,#c92a2a); }
+  
   .photo-arrows { display:flex; justify-content:center; gap:15px; padding:15px 0 20px; }
 
   .info-buttons { display:flex; flex-direction:column; gap:12px; padding:10px 20px 25px; }
   .info-btn { background:#f5d800; color:#222; padding:16px 25px; border-radius:30px; font-style:italic;
     font-size:1.1em; font-weight:bold; border:none; cursor:pointer; text-align:left; transition:transform .2s; }
   .info-btn:hover { transform:scale(1.02); }
+
   .social-icons { display:flex; justify-content:center; gap:20px; padding:10px 20px 30px; }
-  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; }
+  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; overflow: hidden; background: #fff; border: 1px solid #eee;}
   .social-icons a:hover { transform:scale(1.15); }
-  .social-icons svg { width:45px; height:45px; }
+  .social-icons img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
 
   @media (max-width:400px) {
-    .progress-wrapper, .photo-progress-wrapper { width:200px; }
     .photo-carousel { width:220px; height:220px; }
     .main-title { font-size:1.7em; }
+    .time-value { font-size: 1.5em; padding: 5px 8px; min-width: 40px; }
+    .colon { font-size: 1.5em; margin-top: 5px; }
+    .countdown-timer { gap: 8px; }
   }
 </style>
 </head>
 <body>
 
-<div class="logo-container"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/logo.png" alt="Logo"></div>
+<!-- LOGO TANPA GARIS -->
+<div class="logo-container">
+  <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/logo.png" alt="Logo">
+</div>
 
 <h1 class="main-title animate-left">Saatnya<br>Menjadi Juara<br>Olimpiade</h1>
 
@@ -122,15 +180,12 @@
   Mojogeneng - Jatirejo - Mojokerto
 </div>
 
+<!-- VIDEO CAROUSEL (Tanpa Progress Bar) -->
 <div class="video-carousel animate-left delay-1" id="videoCarousel">
   <div class="paused-badge" id="pausedBadge">
     <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
     PAUSED
   </div>
-</div>
-
-<div class="progress-wrapper animate-left delay-1" id="progressWrapper">
-  <div class="progress-bar" id="progressBar"></div>
 </div>
 
 <div class="video-controls">
@@ -151,16 +206,39 @@
 <div class="curriculum-section animate-right delay-4">
   <p>MTs Salafiyah Mojogeneng menerapkan kurikulum nasional Kementerian Agama dan kurikulum mandiri pengayaan pemahaman kitab kuning sehingga telah dipercaya oleh masyarakat sebagai lembaga pendidikan yang menjadi tempat mengasah diri bagi calon generasi yang unggul dalam ilmu diniyah melalui pembelajaran kitab-kitab salaf dan juga ilmu pendidikan sesuai dengan kurikulum nasional.</p>
   <br>
-  <p class="champion-title animate-right delay-4"><em>Sang Juara dari Mts Salafiyah</em></p>
+  
+  <!-- COUNTDOWN TIMER BARU -->
+  <div class="countdown-container animate-right delay-4">
+    <div class="countdown-label">Menuju Sang Juara dari Mts Salafiyah</div>
+    <div class="countdown-timer" id="countdownTimer">
+      <div class="time-box">
+        <span class="time-value" id="days">00</span>
+        <span class="time-label">Hari</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="time-box">
+        <span class="time-value" id="hours">00</span>
+        <span class="time-label">Jam</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="time-box">
+        <span class="time-value" id="minutes">00</span>
+        <span class="time-label">Menit</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="time-box">
+        <span class="time-value" id="seconds">00</span>
+        <span class="time-label">Detik</span>
+      </div>
+    </div>
+  </div>
+
 </div>
 
+<!-- PHOTO CAROUSEL (Tanpa Progress Bar) -->
 <div class="photo-carousel-container animate-left delay-2">
   <div class="photo-carousel" id="photoCarousel"></div>
   <div class="photo-counter" id="photoCounter">1 / 10</div>
-</div>
-
-<div class="photo-progress-wrapper animate-left delay-2" id="photoProgressWrapper">
-  <div class="photo-progress-bar" id="photoProgressBar"></div>
 </div>
 
 <div class="photo-arrows">
@@ -178,11 +256,20 @@
   <button class="info-btn animate-left delay-3">Juknis</button>
 </div>
 
+<!-- SOCIAL ICONS DENGAN GAMBAR CUSTOM -->
 <div class="social-icons">
-  <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><path d="M33.2 28.4c-.5-.3-3-1.5-3.4-1.6-.5-.2-.8-.3-1.1.2-.3.5-1.3 1.6-1.6 1.9-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.7-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8-.1-.3-1.1-2.7-1.5-3.7-.4-.9-.8-.8-1.1-.8h-1c-.3 0-.9.1-1.4.7-.5.5-1.8 1.8-1.8 4.4s1.9 5.1 2.1 5.4c.3.3 3.7 5.6 8.9 7.9 1.2.5 2.2.8 3 1.1 1.3.4 2.4.3 3.3.2 1-.1 3-1.2 3.4-2.4.4-1.2.4-2.2.3-2.4-.1-.3-.5-.4-1-.7z" fill="#fff"/></svg></a>
-  <a href="#" aria-label="Instagram"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#E4405F"/><circle cx="24" cy="24" r="9" stroke="#fff" stroke-width="3" fill="none"/><circle cx="35" cy="13" r="2.5" fill="#fff"/><rect x="10" y="10" width="28" height="28" rx="7" stroke="#fff" stroke-width="2.5" fill="none"/></svg></a>
-  <a href="#" aria-label="TikTok"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="6" fill="#000"/><path d="M28 14c1.5 1.5 3.5 2.5 6 2.5v3c-2 0-4-.7-5.5-2V28c0 4.5-3.5 8-8 8s-8-3.5-8-8 3.5-8 8-8c.5 0 1 0 1.5.1v3.2c-.5-.1-1-.2-1.5-.2-3 0-5.5 2.5-5.5 5.5s2.5 5.5 5.5 5.5 5.5-2.5 5.5-5.5V14h2z" fill="#fff"/></svg></a>
-  <a href="#" aria-label="Threads"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#000"/><path d="M24 14c-5.5 0-10 4.5-10 10s4.5 10 10 10c3 0 5.5-1.3 7.2-3.5.3-.4.2-1-.2-1.3-.4-.3-1-.2-1.3.2C28.3 31 26.3 32 24 32c-4.4 0-8-3.6-8-8s3.6-8 8-8c3.5 0 6.5 2.3 7.6 5.5H24c-.6 0-1 .4-1 1s.4 1 1 1h8.5c.1.5.1 1 .1 1.5 0 5.5-4.5 10-10 10" stroke="#fff" stroke-width="2" fill="none"/></svg></a>
+  <a href="#" aria-label="WhatsApp">
+    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/9d22c9bbafc5d6cde2858c982c3cb6e5.jpg" alt="WhatsApp">
+  </a>
+  <a href="#" aria-label="Instagram">
+    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/ig.png" alt="Instagram">
+  </a>
+  <a href="#" aria-label="TikTok">
+    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/tik.png" alt="TikTok">
+  </a>
+  <a href="#" aria-label="Threads">
+    <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/unnamed.png" alt="Threads">
+  </a>
 </div>
 
 <script>
@@ -194,17 +281,51 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.animate-left, .animate-right').forEach(el => observer.observe(el));
 
-// ===== VIDEO CAROUSEL =====
-const videoFiles = ['vidio/1.mp4','vidio/2.mp4','vidio/3.mp4','vidio/4.mp4','vidio/5.mp4','vidio/6.mp4'];
+// ===== COUNTDOWN TIMER (16 Januari 2026, 07:00) =====
+function updateCountdown() {
+  const targetDate = new Date('2026-01-16T07:00:00').getTime();
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if (distance < 0) {
+    // Waktu sudah lewat
+    document.getElementById('countdownTimer').innerHTML = '<div style="font-size:1.5em; color:#2a2d7a; font-weight:bold;">ACARA TELAH DIMULAI!</div>';
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById('days').textContent = String(days).padStart(2, '0');
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown(); // Panggil langsung agar tidak menunggu 1 detik
+
+// ===== VIDEO CAROUSEL (URL RAW GITHUB) =====
+const videoFiles = [
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/4.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'
+];
+// Catatan: Anda hanya mengirim 5 link video (2.mp4 s/d 6.mp4). 
+// Jika butuh 6 video, tambahkan satu lagi atau biarkan array ini berisi 5 item.
+// Kode akan otomatis menyesuaikan loop berdasarkan panjang array.
+
 const VIDEO_ROTATION_DURATION = 2000;
-let queue = [0,1,2,3,4,5];
+let queue = Array.from({length: videoFiles.length}, (_, i) => i); // Queue dinamis sesuai jumlah video
 let activeItems = [];
 let isAnimating = false, isPaused = false, isHovering = false, userPaused = false;
 let rotationStart = 0, remainingTime = VIDEO_ROTATION_DURATION, rotationTimer = null, rafId = null;
 
 const container = document.getElementById('videoCarousel');
-const progressBar = document.getElementById('progressBar');
-const progressWrapper = document.getElementById('progressWrapper');
 const pauseBtn = document.getElementById('pauseBtn');
 const pauseIcon = document.getElementById('pauseIcon');
 const playIcon = document.getElementById('playIcon');
@@ -253,9 +374,12 @@ function renderVideos(withAnimation = false) {
   container.querySelectorAll('.video-item').forEach(item => item.remove());
   container.appendChild(badge);
   activeItems = [];
-  for (let i = 0; i < 3; i++) {
-    const slot = 3 - i, fileIndex = queue[i];
-    const animClass = withAnimation && slot === 3 ? 'entering' : '';
+  // Tampilkan maksimal 3 video dari queue
+  const count = Math.min(queue.length, 3);
+  for (let i = 0; i < count; i++) {
+    const slot = count - i; // Slot 3, 2, 1 (atau 2,1 jika cuma 2 video)
+    const fileIndex = queue[i];
+    const animClass = withAnimation && slot === count ? 'entering' : '';
     const el = createVideoElement(fileIndex, slot, animClass);
     container.appendChild(el);
     activeItems.push({ el, fileIndex, slot });
@@ -271,6 +395,7 @@ function advanceCarousel(forceAnimation = false) {
   const itemSlot1 = activeItems.find(a => a.slot === 1);
   const itemSlot2 = activeItems.find(a => a.slot === 2);
   const itemSlot3 = activeItems.find(a => a.slot === 3);
+  
   if (itemSlot2) {
     itemSlot2.el.classList.remove('slot-2'); itemSlot2.el.classList.add('slot-1');
     itemSlot2.el.style.left = positions[1].left+'px'; itemSlot2.el.style.top = positions[1].top+'px';
@@ -284,12 +409,15 @@ function advanceCarousel(forceAnimation = false) {
     itemSlot3.el.style.width = positions[2].width+'px'; itemSlot3.el.style.height = positions[2].height+'px';
     itemSlot3.slot = 2;
   }
+  
   const nextFileIndex = queue[3] !== undefined ? queue[3] : (queue[queue.length-1]+1) % videoFiles.length;
   queue.shift(); queue.push(nextFileIndex);
+  
   const newItem = createVideoElement(nextFileIndex, 3, 'entering');
   container.appendChild(newItem);
   let tempActive = activeItems.filter(a => a.slot !== 1);
   tempActive.push({ el: newItem, fileIndex: nextFileIndex, slot: 3 });
+  
   setTimeout(() => {
     if (itemSlot1) itemSlot1.el.classList.add('exiting');
     setTimeout(() => {
@@ -303,7 +431,6 @@ function startRotation() {
   if (isPaused) return;
   rotationStart = Date.now(); clearTimeout(rotationTimer);
   rotationTimer = setTimeout(() => { advanceCarousel(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }, remainingTime);
-  startProgressAnimation();
 }
 function stopRotation() {
   clearTimeout(rotationTimer); cancelAnimationFrame(rafId);
@@ -311,21 +438,16 @@ function stopRotation() {
   rotationStart = 0;
 }
 function resetRotationTimer() { stopRotation(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }
-function startProgressAnimation() {
-  cancelAnimationFrame(rafId);
-  const tick = () => { if (isPaused) return; const e = Date.now()-rotationStart; const p = Math.min((e/VIDEO_ROTATION_DURATION)*100,100); progressBar.style.width = p+'%'; if (p<100) rafId = requestAnimationFrame(tick); };
-  rafId = requestAnimationFrame(tick);
-}
 function updatePauseState() {
   const shouldPause = userPaused || isHovering; const wasPaused = isPaused; isPaused = shouldPause;
   if (isPaused && !wasPaused) {
     stopRotation(); pauseIcon.style.display='none'; playIcon.style.display='block';
-    pauseBtn.classList.add('paused'); pausedBadge.classList.add('show'); progressWrapper.classList.add('paused');
+    pauseBtn.classList.add('paused'); pausedBadge.classList.add('show');
     const mainItem = activeItems.find(a => a.slot === 1);
     if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.pause(); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.add('show'); }
   } else if (!isPaused && wasPaused) {
     startRotation(); pauseIcon.style.display='block'; playIcon.style.display='none';
-    pauseBtn.classList.remove('paused'); pausedBadge.classList.remove('show'); progressWrapper.classList.remove('paused');
+    pauseBtn.classList.remove('paused'); pausedBadge.classList.remove('show');
     const mainItem = activeItems.find(a => a.slot === 1);
     if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.play().catch(()=>{}); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.remove('show'); }
   }
@@ -357,8 +479,6 @@ let photoRotationStart = 0, photoRemainingTime = PHOTO_ROTATION_DURATION, photoR
 
 const photoContainer = document.getElementById('photoCarousel');
 const photoCounter = document.getElementById('photoCounter');
-const photoProgressBar = document.getElementById('photoProgressBar');
-const photoProgressWrapper = document.getElementById('photoProgressWrapper');
 const photoPauseBtn = document.getElementById('photoPauseBtn');
 const photoPauseIcon = document.getElementById('photoPauseIcon');
 const photoPlayIcon = document.getElementById('photoPlayIcon');
@@ -395,7 +515,6 @@ function startPhotoRotation() {
   if (photoIsPaused) return;
   photoRotationStart = Date.now(); clearTimeout(photoRotationTimer);
   photoRotationTimer = setTimeout(() => { advancePhoto(1); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }, photoRemainingTime);
-  startPhotoProgressAnimation();
 }
 function stopPhotoRotation() {
   clearTimeout(photoRotationTimer); cancelAnimationFrame(photoRafId);
@@ -403,19 +522,14 @@ function stopPhotoRotation() {
   photoRotationStart = 0;
 }
 function resetPhotoRotationTimer() { stopPhotoRotation(); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }
-function startPhotoProgressAnimation() {
-  cancelAnimationFrame(photoRafId);
-  const tick = () => { if (photoIsPaused) return; const e = Date.now()-photoRotationStart; const p = Math.min((e/PHOTO_ROTATION_DURATION)*100,100); photoProgressBar.style.width = p+'%'; if (p<100) photoRafId = requestAnimationFrame(tick); };
-  photoRafId = requestAnimationFrame(tick);
-}
 function updatePhotoPauseState() {
   const shouldPause = photoUserPaused || photoIsHovering; const wasPaused = photoIsPaused; photoIsPaused = shouldPause;
   if (photoIsPaused && !wasPaused) {
     stopPhotoRotation(); photoPauseIcon.style.display='none'; photoPlayIcon.style.display='block';
-    photoPauseBtn.classList.add('paused'); photoProgressWrapper.classList.add('paused');
+    photoPauseBtn.classList.add('paused');
   } else if (!photoIsPaused && wasPaused) {
     startPhotoRotation(); photoPauseIcon.style.display='block'; photoPlayIcon.style.display='none';
-    photoPauseBtn.classList.remove('paused'); photoProgressWrapper.classList.remove('paused');
+    photoPauseBtn.classList.remove('paused');
   }
 }
 function togglePhotoPause() { photoUserPaused = !photoUserPaused; updatePhotoPauseState(); }
