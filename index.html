@@ -36,14 +36,33 @@
   .video-item.slot-3 { z-index:1; box-shadow:2px 2px 8px rgba(0,0,0,.15); opacity:.75; }
   .video-item.slot-2 { z-index:2; box-shadow:3px 3px 12px rgba(0,0,0,.2); opacity:.9; }
   .video-item.slot-1 { z-index:3; box-shadow:5px 5px 20px rgba(0,0,0,.3); opacity:1; border:3px solid #f5d800; }
-  .video-item.exiting { animation: exitDiagonal .7s cubic-bezier(.4,0,1,1) forwards !important; z-index:4 !important; transition:none !important; }
-  @keyframes exitDiagonal { 0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} }
+  
+  /* ✅ ANIMASI KELUAR - DIPAKAI SEMUA VIDEO */
+  .video-item.exiting { 
+    animation: exitDiagonal .7s cubic-bezier(.4,0,1,1) forwards !important; 
+    z-index:4 !important; 
+    transition:none !important; 
+  }
+  @keyframes exitDiagonal { 
+    0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:blur(0);} 
+    100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} 
+  }
+  
   .video-item.entering { animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards; }
-  @keyframes enterDiagonal { 0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} }
+  @keyframes enterDiagonal { 
+    0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 
+    100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} 
+  }
+  
   .video-item.growing { animation: growPop .6s cubic-bezier(.34,1.56,.64,1); z-index:10 !important; }
   @keyframes growPop { 0%{transform:scale(.95);filter:brightness(1.2);} 50%{transform:scale(1.06);} 100%{transform:scale(1);} }
-  .video-item.slot-1::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); animation:shine 1.5s ease-in-out; pointer-events:none; }
+  
+  /* Shine effect saat jadi utama */
+  .video-item.slot-1::after { 
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); 
+    animation:shine 1.5s ease-in-out; pointer-events:none; 
+  }
   @keyframes shine { 0%{left:-100%;} 100%{left:100%;} }
 
   .paused-badge { position:absolute; top:8px; right:8px; background:rgba(201,42,42,.95); color:#fff;
@@ -206,10 +225,7 @@ function updateCountdown() {
   const target = new Date('2027-01-16T07:00:00').getTime();
   const now = Date.now();
   let d = target - now;
-  
-  // Jika sudah lewat, tampilkan 00:00:00:00 (tidak minus)
   if (d < 0) d = 0;
-  
   document.getElementById('days').textContent = String(Math.floor(d / 864e5)).padStart(2, '0');
   document.getElementById('hours').textContent = String(Math.floor((d % 864e5) / 36e5)).padStart(2, '0');
   document.getElementById('minutes').textContent = String(Math.floor((d % 36e5) / 6e4)).padStart(2, '0');
@@ -218,20 +234,20 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// ===== VIDEO CAROUSEL DENGAN PAUSE/RESUME PER VIDEO =====
+// ===== VIDEO CAROUSEL - DIPERBAIKI =====
 const videoFiles = [
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/4.mp4',
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',
-  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',  // index 0
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',  // index 1
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/4.mp4',  // index 2
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',  // index 3
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'   // index 4
 ];
 
 // 💾 Simpan state setiap video (posisi detik terakhir)
-const videoState = videoFiles.map(() => ({ currentTime: 0, paused: false }));
+const videoState = videoFiles.map(() => ({ currentTime: 0 }));
 
 const VID_DUR = 2000;
-let head = 0;
+let head = 0;  // head=0 → slot1 = videoFiles[0] = 2.mp4
 const vLen = () => videoFiles.length;
 let activeItems = [];
 let isAnimating = false, isPaused = false, isHovering = false, userPaused = false;
@@ -265,7 +281,7 @@ function createVideoElement(fileIndex, slot, animClass='') {
   v.muted = true; v.loop = true; v.playsInline = true;
   v.preload = 'auto';
   
-  // 🎯 RESTORE: Lanjutkan dari detik terakhir yang tersimpan
+  // 🎯 RESTORE: Lanjutkan dari detik terakhir
   const state = videoState[fileIndex];
   if (state.currentTime > 0) {
     v.addEventListener('loadedmetadata', () => {
@@ -305,25 +321,24 @@ function renderVideos(withAnimation=false) {
   container.querySelectorAll('.video-item').forEach(i=>i.remove());
   container.appendChild(pausedBadge);
   activeItems = [];
+  
+  // ✅ PERBAIKAN: slot1 = head, slot2 = head+1, slot3 = head+2
   for (let i=0;i<3;i++) {
-    const slot = 3 - i;
-    const fileIndex = (head + (2 - i)) % vLen();
+    const slot = 3 - i;  // 3, 2, 1
+    const fileIndex = (head + i) % vLen();  // head, head+1, head+2
     const anim = withAnimation && slot===3 ? 'entering' : '';
     const el = createVideoElement(fileIndex, slot, anim);
     container.appendChild(el);
     activeItems.push({el, fileIndex, slot});
   }
+  
   const main = activeItems.find(a=>a.slot===1);
   if (main) {
     const v=main.el.querySelector('video');
-    if(v) {
-      if (isPaused) v.pause();
-      else v.play().catch(()=>{});
-    }
+    if(v) { if (isPaused) v.pause(); else v.play().catch(()=>{}); }
   }
   activeItems.filter(a=>a.slot!==1).forEach(a=>{
-    const v=a.el.querySelector('video');
-    if(v) v.pause();
+    const v=a.el.querySelector('video'); if(v) v.pause();
   });
 }
 
@@ -347,7 +362,7 @@ function advanceCarousel(force=false) {
     s3.el.style.width=pos[2].width+'px'; s3.el.style.height=pos[2].height+'px'; s3.slot=2;
   }
   
-  // 💾 SIMPAN posisi detik video yang keluar sebelum dihapus
+  // 💾 SIMPAN posisi detik video yang keluar
   if (s1) {
     const v = s1.el.querySelector('video');
     if (v && !isNaN(v.currentTime)) {
@@ -356,7 +371,7 @@ function advanceCarousel(force=false) {
     v?.pause();
   }
   
-  head = (head + 1) % vLen();
+  head = (head + 1) % vLen();  // ✅ Geser ke video berikutnya
   const newIdx = (head + 2) % vLen();
   const newItem = createVideoElement(newIdx, 3, 'entering');
   container.appendChild(newItem);
@@ -364,6 +379,7 @@ function advanceCarousel(force=false) {
   temp.push({el:newItem, fileIndex:newIdx, slot:3});
   
   setTimeout(()=>{
+    // ✅ SEMUA video yang keluar dapat animasi exiting
     if (s1) s1.el.classList.add('exiting');
     setTimeout(()=>{
       if (s1) s1.el.remove();
@@ -397,8 +413,7 @@ function updatePauseState() {
     pauseBtn.classList.remove('paused'); pausedBadge.classList.remove('show');
     const m=activeItems.find(a=>a.slot===1);
     if(m){
-      const v=m.el.querySelector('video');
-      if(v) v.play().catch(()=>{});
+      const v=m.el.querySelector('video'); if(v) v.play().catch(()=>{});
       const o=m.el.querySelector('.play-overlay'); if(o) o.classList.remove('show');
     }
   }
