@@ -10,25 +10,17 @@
     font-family: 'Georgia', serif; background: #fff; color: #333;
     max-width: 600px; margin: 0 auto; overflow-x: hidden;
   }
-  
-  /* ===== SCROLL REVEAL ===== */
   .animate-left { opacity: 0; transform: translateX(-80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
   .animate-right { opacity: 0; transform: translateX(80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
   .animate-visible { opacity: 1; transform: translateX(0); }
   .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; }
   .delay-3 { transition-delay: 0.3s; } .delay-4 { transition-delay: 0.4s; }
 
-  /* ===== LAYOUT ===== */
   .logo-container { width: 100%; padding: 20px; text-align: center; }
-  .logo-container img { 
-    max-width: 300px; width: 100%; 
-    /* Border dan padding dihapus sesuai permintaan */
-    padding: 0; border: none; 
-  }
+  .logo-container img { max-width: 300px; width: 100%; border: none; padding: 0; }
   .main-title { padding: 10px 20px 20px; font-size: 2.2em; font-weight: bold; line-height: 1.2; color: #222; }
   .blue-banner { background: #2a2d7a; color: #fff; padding: 20px 25px; font-style: italic; font-size: 1.1em; line-height: 1.5; }
 
-  /* ===== VIDEO CAROUSEL - DIAGONAL STACK ===== */
   .video-carousel {
     position: relative; height: 340px; padding: 10px 15px; overflow: hidden;
     background: linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%); border-radius: 12px; margin: 0 10px;
@@ -48,6 +40,8 @@
   @keyframes exitDiagonal { 0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} }
   .video-item.entering { animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards; }
   @keyframes enterDiagonal { 0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} }
+  .video-item.growing { animation: growPop .6s cubic-bezier(.34,1.56,.64,1); z-index:10 !important; }
+  @keyframes growPop { 0%{transform:scale(.95);filter:brightness(1.2);} 50%{transform:scale(1.06);} 100%{transform:scale(1);} }
   .video-item.slot-1::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); animation:shine 1.5s ease-in-out; pointer-events:none; }
   @keyframes shine { 0%{left:-100%;} 100%{left:100%;} }
@@ -61,7 +55,6 @@
   .play-overlay.show { display:flex; }
   .play-overlay svg { width:60px; height:60px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
 
-  /* ===== CONTROLS ===== */
   .video-controls { display:flex; justify-content:center; align-items:center; gap:15px; padding:10px 30px 15px; }
   .arrow-btn, .pause-btn { width:45px; height:45px; border-radius:50%; background:#f5d800; border:none;
     font-size:1.5em; cursor:pointer; display:flex; align-items:center; justify-content:center;
@@ -75,102 +68,47 @@
     font-style:italic; font-size:1.2em; font-weight:bold; margin:10px 20px; cursor:pointer; border:none; }
   .history-section { background:#2a2d7a; color:#fff; padding:25px; font-style:italic; font-size:1.05em; line-height:1.6; }
   .curriculum-section { padding:25px; font-style:italic; font-size:1.05em; line-height:1.7; color:#333; }
-  .champion-title { padding:10px 25px 15px; font-style:italic; font-size:1.3em; color: #333; text-align: center;}
 
-  /* ===== COUNTDOWN TIMER ===== */
-  .countdown-container {
-    background: #f8f9fa;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 20px 10px;
-    text-align: center;
-    border: 2px solid #e9ecef;
-  }
-  .countdown-label {
-    font-size: 0.9em;
-    color: #666;
-    margin-bottom: 10px;
-    font-style: italic;
-  }
-  .countdown-timer {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    font-family: 'Courier New', monospace;
-  }
-  .time-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 60px;
-  }
-  .time-value {
-    font-size: 2em;
-    font-weight: bold;
-    color: #2a2d7a;
-    background: #fff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    min-width: 50px;
-  }
-  .time-label {
-    font-size: 0.75em;
-    color: #888;
-    margin-top: 5px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .colon {
-    font-size: 2em;
-    font-weight: bold;
-    color: #2a2d7a;
-    align-self: flex-start;
-    margin-top: 8px;
-    animation: blink 1s infinite;
-  }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .countdown-container { background:#f8f9fa; border-radius:12px; padding:20px; margin:20px 20px 10px; text-align:center; border:2px solid #e9ecef; }
+  .countdown-label { font-size:.9em; color:#666; margin-bottom:10px; font-style:italic; }
+  .countdown-timer { display:flex; justify-content:center; gap:15px; font-family:'Courier New', monospace; }
+  .time-box { display:flex; flex-direction:column; align-items:center; min-width:60px; }
+  .time-value { font-size:2em; font-weight:bold; color:#2a2d7a; background:#fff; padding:8px 12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.1); min-width:50px; }
+  .time-label { font-size:.75em; color:#888; margin-top:5px; text-transform:uppercase; letter-spacing:1px; }
+  .colon { font-size:2em; font-weight:bold; color:#2a2d7a; align-self:flex-start; margin-top:8px; animation:blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
 
-  /* ===== PHOTO CAROUSEL ===== */
   .photo-carousel-container { position:relative; padding:10px 15px 20px; overflow:hidden; }
-  .photo-carousel { position:relative; width:280px; height:280px; margin:0 auto; border-radius:12px;
-    overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.15); background:#f5f5f5; }
+  .photo-carousel { position:relative; width:280px; height:280px; margin:0 auto; border-radius:12px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.15); background:#f5f5f5; }
   .photo-item { position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
   .photo-item img { width:100%; height:100%; object-fit:cover; }
   .photo-item.exiting { animation:photoExit .6s cubic-bezier(.4,0,1,1) forwards; z-index:2; }
   @keyframes photoExit { 0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:scale(.8) rotate(-5deg);filter:blur(3px);} }
   .photo-item.entering { animation:photoEnter .6s cubic-bezier(.4,0,.2,1) forwards; z-index:3; }
   @keyframes photoEnter { 0%{opacity:0;transform:scale(1.1) rotate(3deg);filter:blur(2px);} 100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} }
-  .photo-counter { position:absolute; bottom:12px; right:12px; background:rgba(42,45,122,.9); color:#fff;
-    padding:6px 14px; border-radius:20px; font-size:.85em; font-weight:bold; z-index:10; backdrop-filter:blur(10px); }
-  
+  .photo-counter { position:absolute; bottom:12px; right:12px; background:rgba(42,45,122,.9); color:#fff; padding:6px 14px; border-radius:20px; font-size:.85em; font-weight:bold; z-index:10; backdrop-filter:blur(10px); }
   .photo-arrows { display:flex; justify-content:center; gap:15px; padding:15px 0 20px; }
 
   .info-buttons { display:flex; flex-direction:column; gap:12px; padding:10px 20px 25px; }
-  .info-btn { background:#f5d800; color:#222; padding:16px 25px; border-radius:30px; font-style:italic;
-    font-size:1.1em; font-weight:bold; border:none; cursor:pointer; text-align:left; transition:transform .2s; }
+  .info-btn { background:#f5d800; color:#222; padding:16px 25px; border-radius:30px; font-style:italic; font-size:1.1em; font-weight:bold; border:none; cursor:pointer; text-align:left; transition:transform .2s; }
   .info-btn:hover { transform:scale(1.02); }
-
   .social-icons { display:flex; justify-content:center; gap:20px; padding:10px 20px 30px; }
-  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; overflow: hidden; background: #fff; border: 1px solid #eee;}
+  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; overflow:hidden; background:#fff; border:1px solid #eee; }
   .social-icons a:hover { transform:scale(1.15); }
-  .social-icons img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+  .social-icons img { width:100%; height:100%; object-fit:contain; padding:5px; }
 
   @media (max-width:400px) {
     .photo-carousel { width:220px; height:220px; }
     .main-title { font-size:1.7em; }
-    .time-value { font-size: 1.5em; padding: 5px 8px; min-width: 40px; }
-    .colon { font-size: 1.5em; margin-top: 5px; }
-    .countdown-timer { gap: 8px; }
+    .time-value { font-size:1.5em; padding:5px 8px; min-width:40px; }
+    .colon { font-size:1.5em; margin-top:5px; }
+    .countdown-timer { gap:8px; }
   }
 </style>
 </head>
 <body>
 
-<!-- LOGO TANPA GARIS -->
-<div class="logo-container">
-  <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/logo.png" alt="Logo">
-</div>
+<div class="logo-container"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/logo.png" alt="Logo"></div>
 
 <h1 class="main-title animate-left">Saatnya<br>Menjadi Juara<br>Olimpiade</h1>
 
@@ -180,7 +118,6 @@
   Mojogeneng - Jatirejo - Mojokerto
 </div>
 
-<!-- VIDEO CAROUSEL (Tanpa Progress Bar) -->
 <div class="video-carousel animate-left delay-1" id="videoCarousel">
   <div class="paused-badge" id="pausedBadge">
     <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
@@ -206,36 +143,20 @@
 <div class="curriculum-section animate-right delay-4">
   <p>MTs Salafiyah Mojogeneng menerapkan kurikulum nasional Kementerian Agama dan kurikulum mandiri pengayaan pemahaman kitab kuning sehingga telah dipercaya oleh masyarakat sebagai lembaga pendidikan yang menjadi tempat mengasah diri bagi calon generasi yang unggul dalam ilmu diniyah melalui pembelajaran kitab-kitab salaf dan juga ilmu pendidikan sesuai dengan kurikulum nasional.</p>
   <br>
-  
-  <!-- COUNTDOWN TIMER BARU -->
   <div class="countdown-container animate-right delay-4">
     <div class="countdown-label">Menuju Sang Juara dari Mts Salafiyah</div>
     <div class="countdown-timer" id="countdownTimer">
-      <div class="time-box">
-        <span class="time-value" id="days">00</span>
-        <span class="time-label">Hari</span>
-      </div>
+      <div class="time-box"><span class="time-value" id="days">00</span><span class="time-label">Hari</span></div>
       <span class="colon">:</span>
-      <div class="time-box">
-        <span class="time-value" id="hours">00</span>
-        <span class="time-label">Jam</span>
-      </div>
+      <div class="time-box"><span class="time-value" id="hours">00</span><span class="time-label">Jam</span></div>
       <span class="colon">:</span>
-      <div class="time-box">
-        <span class="time-value" id="minutes">00</span>
-        <span class="time-label">Menit</span>
-      </div>
+      <div class="time-box"><span class="time-value" id="minutes">00</span><span class="time-label">Menit</span></div>
       <span class="colon">:</span>
-      <div class="time-box">
-        <span class="time-value" id="seconds">00</span>
-        <span class="time-label">Detik</span>
-      </div>
+      <div class="time-box"><span class="time-value" id="seconds">00</span><span class="time-label">Detik</span></div>
     </div>
   </div>
-
 </div>
 
-<!-- PHOTO CAROUSEL (Tanpa Progress Bar) -->
 <div class="photo-carousel-container animate-left delay-2">
   <div class="photo-carousel" id="photoCarousel"></div>
   <div class="photo-counter" id="photoCounter">1 / 10</div>
@@ -256,18 +177,17 @@
   <button class="info-btn animate-left delay-3">Juknis</button>
 </div>
 
-<!-- SOCIAL ICONS DENGAN GAMBAR CUSTOM -->
 <div class="social-icons">
-  <a href="#" aria-label="WhatsApp">
+  <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/9d22c9bbafc5d6cde2858c982c3cb6e5.jpg" alt="WhatsApp">
   </a>
-  <a href="#" aria-label="Instagram">
+  <a href="https://www.instagram.com/mts_salafiyah_bidayatulhidayah?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/ig.png" alt="Instagram">
   </a>
-  <a href="#" aria-label="TikTok">
+  <a href="https://www.tiktok.com/@mts_salafiyah.moj?is_from_webapp=1&sender_device=pc" aria-label="TikTok" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/tik.png" alt="TikTok">
   </a>
-  <a href="#" aria-label="Threads">
+  <a href="https://www.threads.com/@mts_salafiyah_bidayatulhidayah" aria-label="Threads" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/unnamed.png" alt="Threads">
   </a>
 </div>
@@ -281,33 +201,24 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.animate-left, .animate-right').forEach(el => observer.observe(el));
 
-// ===== COUNTDOWN TIMER (16 Januari 2026, 07:00) =====
+// ===== COUNTDOWN TIMER (16 JANUARI 2027) =====
 function updateCountdown() {
-  const targetDate = new Date('2026-01-16T07:00:00').getTime();
-  const now = new Date().getTime();
-  const distance = targetDate - now;
-
-  if (distance < 0) {
-    // Waktu sudah lewat
-    document.getElementById('countdownTimer').innerHTML = '<div style="font-size:1.5em; color:#2a2d7a; font-weight:bold;">ACARA TELAH DIMULAI!</div>';
-    return;
-  }
-
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-  document.getElementById('days').textContent = String(days).padStart(2, '0');
-  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  const target = new Date('2027-01-16T07:00:00').getTime();
+  const now = Date.now();
+  let d = target - now;
+  
+  // Jika sudah lewat, tampilkan 00:00:00:00 (tidak minus)
+  if (d < 0) d = 0;
+  
+  document.getElementById('days').textContent = String(Math.floor(d / 864e5)).padStart(2, '0');
+  document.getElementById('hours').textContent = String(Math.floor((d % 864e5) / 36e5)).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(Math.floor((d % 36e5) / 6e4)).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(Math.floor((d % 6e4) / 1e3)).padStart(2, '0');
 }
-
 setInterval(updateCountdown, 1000);
-updateCountdown(); // Panggil langsung agar tidak menunggu 1 detik
+updateCountdown();
 
-// ===== VIDEO CAROUSEL (URL RAW GITHUB) =====
+// ===== VIDEO CAROUSEL DENGAN PAUSE/RESUME PER VIDEO =====
 const videoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
@@ -315,15 +226,16 @@ const videoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/5.mp4',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/6.mp4'
 ];
-// Catatan: Anda hanya mengirim 5 link video (2.mp4 s/d 6.mp4). 
-// Jika butuh 6 video, tambahkan satu lagi atau biarkan array ini berisi 5 item.
-// Kode akan otomatis menyesuaikan loop berdasarkan panjang array.
 
-const VIDEO_ROTATION_DURATION = 2000;
-let queue = Array.from({length: videoFiles.length}, (_, i) => i); // Queue dinamis sesuai jumlah video
+// 💾 Simpan state setiap video (posisi detik terakhir)
+const videoState = videoFiles.map(() => ({ currentTime: 0, paused: false }));
+
+const VID_DUR = 2000;
+let head = 0;
+const vLen = () => videoFiles.length;
 let activeItems = [];
 let isAnimating = false, isPaused = false, isHovering = false, userPaused = false;
-let rotationStart = 0, remainingTime = VIDEO_ROTATION_DURATION, rotationTimer = null, rafId = null;
+let rotStart = 0, remTime = VID_DUR, rotTimer = null;
 
 const container = document.getElementById('videoCarousel');
 const pauseBtn = document.getElementById('pauseBtn');
@@ -333,134 +245,174 @@ const pausedBadge = document.getElementById('pausedBadge');
 
 function getSlotPositions() {
   const cw = container.clientWidth, ch = container.clientHeight;
-  const isMobile = cw < 400;
-  const baseW = isMobile ? 140 : 180, baseH = isMobile ? 180 : 230;
-  const offsetX = isMobile ? 50 : 70, offsetY = isMobile ? 35 : 50;
-  const s3 = { width: baseW*0.85, height: baseH*0.85, left: 20, top: ch - baseH*0.85 - 20 };
-  const s2 = { width: baseW*0.95, height: baseH*0.95, left: s3.left+offsetX, top: s3.top-offsetY };
-  const s1 = { width: baseW, height: baseH, left: s2.left+offsetX, top: s2.top-offsetY };
-  return { 1:s1, 2:s2, 3:s3 };
+  const m = cw < 400;
+  const bW = m?140:180, bH = m?180:230, oX = m?50:70, oY = m?35:50;
+  const s3 = { width:bW*.85, height:bH*.85, left:20, top:ch-bH*.85-20 };
+  const s2 = { width:bW*.95, height:bH*.95, left:s3.left+oX, top:s3.top-oY };
+  const s1 = { width:bW, height:bH, left:s2.left+oX, top:s2.top-oY };
+  return {1:s1,2:s2,3:s3};
 }
-function createVideoElement(fileIndex, slot, animClass = '') {
+
+function createVideoElement(fileIndex, slot, animClass='') {
   const div = document.createElement('div');
-  div.className = 'video-item slot-' + slot + (animClass ? ' ' + animClass : '');
+  div.className = 'video-item slot-' + slot + (animClass?' '+animClass:'');
   div.dataset.fileIndex = fileIndex; div.dataset.slot = slot;
-  const pos = getSlotPositions()[slot];
-  div.style.left = pos.left+'px'; div.style.top = pos.top+'px';
-  div.style.width = pos.width+'px'; div.style.height = pos.height+'px';
-  const video = document.createElement('video');
-  video.src = videoFiles[fileIndex]; video.muted = true; video.loop = true; video.playsInline = true;
-  div.appendChild(video);
-  if (slot === 1) {
-    const overlay = document.createElement('div');
-    overlay.className = 'play-overlay' + (isPaused ? ' show' : '');
-    overlay.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
-    div.appendChild(overlay);
+  const p = getSlotPositions()[slot];
+  div.style.left=p.left+'px'; div.style.top=p.top+'px'; div.style.width=p.width+'px'; div.style.height=p.height+'px';
+  
+  const v = document.createElement('video');
+  v.src = videoFiles[fileIndex];
+  v.muted = true; v.loop = true; v.playsInline = true;
+  v.preload = 'auto';
+  
+  // 🎯 RESTORE: Lanjutkan dari detik terakhir yang tersimpan
+  const state = videoState[fileIndex];
+  if (state.currentTime > 0) {
+    v.addEventListener('loadedmetadata', () => {
+      v.currentTime = state.currentTime;
+    }, { once: true });
   }
-  div.addEventListener('click', function() {
+  
+  div.appendChild(v);
+  
+  if (slot===1) {
+    const ov = document.createElement('div');
+    ov.className='play-overlay'+(isPaused?' show':'');
+    ov.innerHTML='<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+    div.appendChild(ov);
+  }
+  
+  div.addEventListener('click', function(){
     if (isAnimating) return;
-    const currentSlot = parseInt(this.dataset.slot);
-    if (currentSlot === 1) { userPaused = !userPaused; updatePauseState(); }
+    const cs = parseInt(this.dataset.slot);
+    if (cs===1) { userPaused=!userPaused; updatePauseState(); }
     else {
-      const fileIdx = parseInt(this.dataset.fileIndex);
-      const qIdx = queue.indexOf(fileIdx);
-      if (qIdx > 0) { queue.splice(qIdx,1); queue.unshift(fileIdx); advanceCarousel(true); resetRotationTimer(); }
+      const f = parseInt(this.dataset.fileIndex);
+      if (f !== head) {
+        head = f;
+        renderVideos(false);
+        const main = container.querySelector('.slot-1');
+        if (main) main.classList.add('growing');
+        resetRotationTimer();
+      }
     }
   });
+  
   return div;
 }
-function renderVideos(withAnimation = false) {
-  const badge = document.getElementById('pausedBadge');
-  container.querySelectorAll('.video-item').forEach(item => item.remove());
-  container.appendChild(badge);
+
+function renderVideos(withAnimation=false) {
+  container.querySelectorAll('.video-item').forEach(i=>i.remove());
+  container.appendChild(pausedBadge);
   activeItems = [];
-  // Tampilkan maksimal 3 video dari queue
-  const count = Math.min(queue.length, 3);
-  for (let i = 0; i < count; i++) {
-    const slot = count - i; // Slot 3, 2, 1 (atau 2,1 jika cuma 2 video)
-    const fileIndex = queue[i];
-    const animClass = withAnimation && slot === count ? 'entering' : '';
-    const el = createVideoElement(fileIndex, slot, animClass);
+  for (let i=0;i<3;i++) {
+    const slot = 3 - i;
+    const fileIndex = (head + (2 - i)) % vLen();
+    const anim = withAnimation && slot===3 ? 'entering' : '';
+    const el = createVideoElement(fileIndex, slot, anim);
     container.appendChild(el);
-    activeItems.push({ el, fileIndex, slot });
+    activeItems.push({el, fileIndex, slot});
   }
-  const mainItem = activeItems.find(a => a.slot === 1);
-  if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) isPaused ? vid.pause() : vid.play().catch(()=>{}); }
-  activeItems.filter(a => a.slot !== 1).forEach(a => { const vid = a.el.querySelector('video'); if (vid) vid.pause(); });
+  const main = activeItems.find(a=>a.slot===1);
+  if (main) {
+    const v=main.el.querySelector('video');
+    if(v) {
+      if (isPaused) v.pause();
+      else v.play().catch(()=>{});
+    }
+  }
+  activeItems.filter(a=>a.slot!==1).forEach(a=>{
+    const v=a.el.querySelector('video');
+    if(v) v.pause();
+  });
 }
-function advanceCarousel(forceAnimation = false) {
-  if (isAnimating && !forceAnimation) return;
+
+function advanceCarousel(force=false) {
+  if (isAnimating && !force) return;
   isAnimating = true;
-  const positions = getSlotPositions();
-  const itemSlot1 = activeItems.find(a => a.slot === 1);
-  const itemSlot2 = activeItems.find(a => a.slot === 2);
-  const itemSlot3 = activeItems.find(a => a.slot === 3);
+  const pos = getSlotPositions();
+  const s1 = activeItems.find(a=>a.slot===1);
+  const s2 = activeItems.find(a=>a.slot===2);
+  const s3 = activeItems.find(a=>a.slot===3);
   
-  if (itemSlot2) {
-    itemSlot2.el.classList.remove('slot-2'); itemSlot2.el.classList.add('slot-1');
-    itemSlot2.el.style.left = positions[1].left+'px'; itemSlot2.el.style.top = positions[1].top+'px';
-    itemSlot2.el.style.width = positions[1].width+'px'; itemSlot2.el.style.height = positions[1].height+'px';
-    itemSlot2.slot = 1;
-    const vid = itemSlot2.el.querySelector('video'); if (vid && !isPaused) vid.play().catch(()=>{});
+  if (s2) {
+    s2.el.classList.remove('slot-2'); s2.el.classList.add('slot-1');
+    s2.el.style.left=pos[1].left+'px'; s2.el.style.top=pos[1].top+'px';
+    s2.el.style.width=pos[1].width+'px'; s2.el.style.height=pos[1].height+'px'; s2.slot=1;
+    const v=s2.el.querySelector('video'); if(v&&!isPaused) v.play().catch(()=>{});
   }
-  if (itemSlot3) {
-    itemSlot3.el.classList.remove('slot-3'); itemSlot3.el.classList.add('slot-2');
-    itemSlot3.el.style.left = positions[2].left+'px'; itemSlot3.el.style.top = positions[2].top+'px';
-    itemSlot3.el.style.width = positions[2].width+'px'; itemSlot3.el.style.height = positions[2].height+'px';
-    itemSlot3.slot = 2;
+  if (s3) {
+    s3.el.classList.remove('slot-3'); s3.el.classList.add('slot-2');
+    s3.el.style.left=pos[2].left+'px'; s3.el.style.top=pos[2].top+'px';
+    s3.el.style.width=pos[2].width+'px'; s3.el.style.height=pos[2].height+'px'; s3.slot=2;
   }
   
-  const nextFileIndex = queue[3] !== undefined ? queue[3] : (queue[queue.length-1]+1) % videoFiles.length;
-  queue.shift(); queue.push(nextFileIndex);
+  // 💾 SIMPAN posisi detik video yang keluar sebelum dihapus
+  if (s1) {
+    const v = s1.el.querySelector('video');
+    if (v && !isNaN(v.currentTime)) {
+      videoState[s1.fileIndex].currentTime = v.currentTime;
+    }
+    v?.pause();
+  }
   
-  const newItem = createVideoElement(nextFileIndex, 3, 'entering');
+  head = (head + 1) % vLen();
+  const newIdx = (head + 2) % vLen();
+  const newItem = createVideoElement(newIdx, 3, 'entering');
   container.appendChild(newItem);
-  let tempActive = activeItems.filter(a => a.slot !== 1);
-  tempActive.push({ el: newItem, fileIndex: nextFileIndex, slot: 3 });
+  const temp = activeItems.filter(a=>a.slot!==1);
+  temp.push({el:newItem, fileIndex:newIdx, slot:3});
   
-  setTimeout(() => {
-    if (itemSlot1) itemSlot1.el.classList.add('exiting');
-    setTimeout(() => {
-      if (itemSlot1) itemSlot1.el.remove();
-      tempActive.forEach(a => a.el.classList.remove('entering'));
-      activeItems = tempActive; isAnimating = false;
+  setTimeout(()=>{
+    if (s1) s1.el.classList.add('exiting');
+    setTimeout(()=>{
+      if (s1) s1.el.remove();
+      temp.forEach(a=>a.el.classList.remove('entering'));
+      activeItems = temp; isAnimating = false;
     }, 700);
   }, 50);
 }
+
 function startRotation() {
   if (isPaused) return;
-  rotationStart = Date.now(); clearTimeout(rotationTimer);
-  rotationTimer = setTimeout(() => { advanceCarousel(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }, remainingTime);
+  rotStart = Date.now(); clearTimeout(rotTimer);
+  rotTimer = setTimeout(()=>{ advanceCarousel(); remTime = VID_DUR; startRotation(); }, remTime);
 }
-function stopRotation() {
-  clearTimeout(rotationTimer); cancelAnimationFrame(rafId);
-  if (rotationStart > 0) { remainingTime -= (Date.now()-rotationStart); if (remainingTime < 0) remainingTime = 0; }
-  rotationStart = 0;
-}
-function resetRotationTimer() { stopRotation(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }
+function stopRotation() { clearTimeout(rotTimer); if(rotStart>0){ remTime-=(Date.now()-rotStart); if(remTime<0)remTime=0; } rotStart=0; }
+function resetRotationTimer() { stopRotation(); remTime = VID_DUR; startRotation(); }
+
 function updatePauseState() {
-  const shouldPause = userPaused || isHovering; const wasPaused = isPaused; isPaused = shouldPause;
-  if (isPaused && !wasPaused) {
+  const should = userPaused || isHovering; const was = isPaused; isPaused = should;
+  if (isPaused && !was) {
     stopRotation(); pauseIcon.style.display='none'; playIcon.style.display='block';
     pauseBtn.classList.add('paused'); pausedBadge.classList.add('show');
-    const mainItem = activeItems.find(a => a.slot === 1);
-    if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.pause(); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.add('show'); }
-  } else if (!isPaused && wasPaused) {
+    const m=activeItems.find(a=>a.slot===1);
+    if(m){
+      const v=m.el.querySelector('video');
+      if(v){ v.pause(); videoState[m.fileIndex].currentTime = v.currentTime; }
+      const o=m.el.querySelector('.play-overlay'); if(o) o.classList.add('show');
+    }
+  } else if (!isPaused && was) {
     startRotation(); pauseIcon.style.display='block'; playIcon.style.display='none';
     pauseBtn.classList.remove('paused'); pausedBadge.classList.remove('show');
-    const mainItem = activeItems.find(a => a.slot === 1);
-    if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.play().catch(()=>{}); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.remove('show'); }
+    const m=activeItems.find(a=>a.slot===1);
+    if(m){
+      const v=m.el.querySelector('video');
+      if(v) v.play().catch(()=>{});
+      const o=m.el.querySelector('.play-overlay'); if(o) o.classList.remove('show');
+    }
   }
 }
-function togglePause() { userPaused = !userPaused; updatePauseState(); }
-container.addEventListener('mouseenter', () => { isHovering = true; updatePauseState(); });
-container.addEventListener('mouseleave', () => { isHovering = false; updatePauseState(); });
-document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); togglePause(); } });
-function nextVideo() { advanceCarousel(true); resetRotationTimer(); }
-function prevVideo() { if (isAnimating) return; const last = queue.pop(); queue.unshift(last); renderVideos(true); resetRotationTimer(); }
-let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => renderVideos(false), 200); });
 
-// ===== PHOTO CAROUSEL (URL RAW GITHUB - 10 FOTO) =====
+function togglePause() { userPaused=!userPaused; updatePauseState(); }
+container.addEventListener('mouseenter', ()=>{isHovering=true;updatePauseState();});
+container.addEventListener('mouseleave', ()=>{isHovering=false;updatePauseState();});
+document.addEventListener('keydown', e=>{ if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePause();} });
+function nextVideo() { advanceCarousel(true); resetRotationTimer(); }
+function prevVideo() { if(isAnimating)return; head=(head-1+vLen())%vLen(); renderVideos(true); resetRotationTimer(); }
+let rT; window.addEventListener('resize', ()=>{ clearTimeout(rT); rT=setTimeout(()=>renderVideos(false),200); });
+
+// ===== PHOTO CAROUSEL =====
 const photoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/1.jpg',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/2.jpg',
@@ -473,77 +425,48 @@ const photoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/10.jpg',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/11.jpg'
 ];
-const PHOTO_ROTATION_DURATION = 2000;
-let photoIndex = 0, photoIsAnimating = false, photoIsPaused = false, photoIsHovering = false, photoUserPaused = false;
-let photoRotationStart = 0, photoRemainingTime = PHOTO_ROTATION_DURATION, photoRotationTimer = null, photoRafId = null;
-
+const PH_DUR = 2000;
+let pIdx=0, pAnim=false, pPaused=false, pHover=false, pUser=false;
+let pStart=0, pRem=PH_DUR, pTimer=null;
 const photoContainer = document.getElementById('photoCarousel');
 const photoCounter = document.getElementById('photoCounter');
 const photoPauseBtn = document.getElementById('photoPauseBtn');
 const photoPauseIcon = document.getElementById('photoPauseIcon');
 const photoPlayIcon = document.getElementById('photoPlayIcon');
+const pLen = () => photoFiles.length;
 
-function createPhotoElement(index, animClass = '') {
-  const div = document.createElement('div');
-  div.className = 'photo-item' + (animClass ? ' ' + animClass : '');
-  const img = document.createElement('img');
-  img.src = photoFiles[index % photoFiles.length];
-  img.alt = 'Foto ' + (index + 1);
-  img.loading = 'lazy';
-  div.appendChild(img);
-  return div;
+function createPhotoElement(i, anim='') {
+  const d=document.createElement('div'); d.className='photo-item'+(anim?' '+anim:'');
+  const img=document.createElement('img'); img.src=photoFiles[i%pLen()]; img.alt='Foto '+(i+1); img.loading='lazy';
+  d.appendChild(img); return d;
 }
-function updatePhotoCounter() { photoCounter.textContent = (photoIndex + 1) + ' / ' + photoFiles.length; }
-function renderPhotos(withAnimation = false) {
-  photoContainer.innerHTML = '';
-  const photo = createPhotoElement(photoIndex, withAnimation ? 'entering' : '');
-  photoContainer.appendChild(photo);
+function updatePhotoCounter(){ photoCounter.textContent=(pIdx+1)+' / '+pLen(); }
+function renderPhotos(withAnim=false){ photoContainer.innerHTML=''; photoContainer.appendChild(createPhotoElement(pIdx, withAnim?'entering':'')); updatePhotoCounter(); }
+function advancePhoto(dir=1){
+  if(pAnim)return; pAnim=true;
+  const cur=photoContainer.querySelector('.photo-item'); if(cur)cur.classList.add('exiting');
+  pIdx=(pIdx+dir+pLen())%pLen();
+  photoContainer.appendChild(createPhotoElement(pIdx,'entering'));
+  setTimeout(()=>{ if(cur)cur.remove(); pAnim=false; },600);
   updatePhotoCounter();
 }
-function advancePhoto(direction = 1) {
-  if (photoIsAnimating) return;
-  photoIsAnimating = true;
-  const currentPhoto = photoContainer.querySelector('.photo-item');
-  if (currentPhoto) currentPhoto.classList.add('exiting');
-  photoIndex = (photoIndex + direction + photoFiles.length) % photoFiles.length;
-  const newPhoto = createPhotoElement(photoIndex, 'entering');
-  photoContainer.appendChild(newPhoto);
-  setTimeout(() => { if (currentPhoto) currentPhoto.remove(); photoIsAnimating = false; }, 600);
-  updatePhotoCounter();
+function startPhotoRotation(){ if(pPaused)return; pStart=Date.now(); clearTimeout(pTimer); pTimer=setTimeout(()=>{advancePhoto(1);pRem=PH_DUR;startPhotoRotation();},pRem); }
+function stopPhotoRotation(){ clearTimeout(pTimer); if(pStart>0){pRem-=(Date.now()-pStart);if(pRem<0)pRem=0;} pStart=0; }
+function resetPhotoRotationTimer(){ stopPhotoRotation(); pRem=PH_DUR; startPhotoRotation(); }
+function updatePhotoPauseState(){
+  const should=pUser||pHover; const was=pPaused; pPaused=should;
+  if(pPaused&&!was){ stopPhotoRotation(); photoPauseIcon.style.display='none'; photoPlayIcon.style.display='block'; photoPauseBtn.classList.add('paused'); }
+  else if(!pPaused&&was){ startPhotoRotation(); photoPauseIcon.style.display='block'; photoPlayIcon.style.display='none'; photoPauseBtn.classList.remove('paused'); }
 }
-function startPhotoRotation() {
-  if (photoIsPaused) return;
-  photoRotationStart = Date.now(); clearTimeout(photoRotationTimer);
-  photoRotationTimer = setTimeout(() => { advancePhoto(1); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }, photoRemainingTime);
-}
-function stopPhotoRotation() {
-  clearTimeout(photoRotationTimer); cancelAnimationFrame(photoRafId);
-  if (photoRotationStart > 0) { photoRemainingTime -= (Date.now()-photoRotationStart); if (photoRemainingTime < 0) photoRemainingTime = 0; }
-  photoRotationStart = 0;
-}
-function resetPhotoRotationTimer() { stopPhotoRotation(); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }
-function updatePhotoPauseState() {
-  const shouldPause = photoUserPaused || photoIsHovering; const wasPaused = photoIsPaused; photoIsPaused = shouldPause;
-  if (photoIsPaused && !wasPaused) {
-    stopPhotoRotation(); photoPauseIcon.style.display='none'; photoPlayIcon.style.display='block';
-    photoPauseBtn.classList.add('paused');
-  } else if (!photoIsPaused && wasPaused) {
-    startPhotoRotation(); photoPauseIcon.style.display='block'; photoPlayIcon.style.display='none';
-    photoPauseBtn.classList.remove('paused');
-  }
-}
-function togglePhotoPause() { photoUserPaused = !photoUserPaused; updatePhotoPauseState(); }
-function nextPhoto() { advancePhoto(1); resetPhotoRotationTimer(); }
-function prevPhoto() { advancePhoto(-1); resetPhotoRotationTimer(); }
-photoContainer.addEventListener('mouseenter', () => { photoIsHovering = true; updatePhotoPauseState(); });
-photoContainer.addEventListener('mouseleave', () => { photoIsHovering = false; updatePhotoPauseState(); });
+function togglePhotoPause(){ pUser=!pUser; updatePhotoPauseState(); }
+function nextPhoto(){ advancePhoto(1); resetPhotoRotationTimer(); }
+function prevPhoto(){ advancePhoto(-1); resetPhotoRotationTimer(); }
+photoContainer.addEventListener('mouseenter',()=>{pHover=true;updatePhotoPauseState();});
+photoContainer.addEventListener('mouseleave',()=>{pHover=false;updatePhotoPauseState();});
 
 // ===== INIT =====
-renderVideos(false);
-renderPhotos(false);
-startRotation();
-startPhotoRotation();
+renderVideos(false); renderPhotos(false);
+startRotation(); startPhotoRotation();
 </script>
-
 </body>
 </html>
