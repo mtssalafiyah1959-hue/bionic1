@@ -34,34 +34,42 @@
   }
   .video-item video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   
-  /* Z-index normal untuk slot */
   .video-item.slot-3 { z-index:1; box-shadow:2px 2px 8px rgba(0,0,0,.15); opacity:.75; }
   .video-item.slot-2 { z-index:2; box-shadow:3px 3px 12px rgba(0,0,0,.2); opacity:.9; }
   .video-item.slot-1 { z-index:3; box-shadow:5px 5px 20px rgba(0,0,0,.3); opacity:1; border:3px solid #f5d800; }
   
-  /* ✅ ANIMASI EXIT - Z-INDEX PALING TINGGI (tidak tertindih) */
+  /* ✅ VIDEO EXIT: Fade + Blur di tempatnya (tidak geser, tidak menindih) */
   .video-item.exiting { 
-    animation: exitDiagonal .7s cubic-bezier(.4,0,1,1) forwards !important; 
-    z-index:100 !important; /* Paling atas, tidak tertindih video lain */
+    animation: exitFade .5s ease-out forwards !important; 
+    z-index:10 !important; /* Di atas sementara, tapi cepat fade */
     transition:none !important; 
+    pointer-events: none;
   }
-  @keyframes exitDiagonal { 
-    0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:blur(0);} 
-    100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} 
+  @keyframes exitFade { 
+    0%{opacity:1;transform:scale(1);filter:blur(0);} 
+    100%{opacity:0;transform:scale(.9);filter:blur(8px);} 
   }
   
-  /* ✅ ANIMASI ENTER - Z-INDEX PALING RENDAH (muncul dari belakang) */
+  /* ✅ VIDEO NAIK KE SLOT-1: Grow animation */
+  .video-item.growing { 
+    animation: growUp .6s cubic-bezier(.34,1.56,.64,1); 
+    z-index:5 !important; /* Di atas video exit yang sedang fade */
+  }
+  @keyframes growUp { 
+    0%{transform:scale(.95);filter:brightness(1);} 
+    50%{transform:scale(1.03);filter:brightness(1.1);} 
+    100%{transform:scale(1);filter:brightness(1);} 
+  }
+  
+  /* ✅ VIDEO BARU MASUK: Dari belakang */
   .video-item.entering { 
-    animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards;
-    z-index:0 !important; /* Paling bawah, di belakang semua video */
+    animation: enterBack .7s cubic-bezier(.4,0,.2,1) forwards;
+    z-index:0 !important; /* Paling belakang */
   }
-  @keyframes enterDiagonal { 
-    0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 
-    100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} 
+  @keyframes enterBack { 
+    0%{opacity:0;transform:translate(-40px,30px) scale(.85);} 
+    100%{opacity:.75;transform:translate(0,0) scale(1);} 
   }
-  
-  .video-item.growing { animation: growPop .6s cubic-bezier(.34,1.56,.64,1); z-index:10 !important; }
-  @keyframes growPop { 0%{transform:scale(.95);filter:brightness(1.2);} 50%{transform:scale(1.06);} 100%{transform:scale(1);} }
   
   .video-item.slot-1::after { 
     content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
@@ -217,7 +225,6 @@
 </div>
 
 <script>
-// ===== SCROLL REVEAL =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('animate-visible'); observer.unobserve(entry.target); }
@@ -225,7 +232,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.animate-left, .animate-right').forEach(el => observer.observe(el));
 
-// ===== COUNTDOWN TIMER (16 JANUARI 2027) =====
 function updateCountdown() {
   const target = new Date('2027-01-16T07:00:00').getTime();
   const now = Date.now();
@@ -239,7 +245,6 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// ===== VIDEO CAROUSEL - 5 VIDEO =====
 const videoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/2.mp4',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/3.mp4',
@@ -249,7 +254,6 @@ const videoFiles = [
 ];
 
 const videoState = videoFiles.map(() => ({ currentTime: 0 }));
-
 const VID_DUR = 2000;
 let head = 0;
 const vLen = () => videoFiles.length;
@@ -352,13 +356,14 @@ function advanceCarousel(force=false) {
   const s2 = activeItems.find(a=>a.slot===2);
   const s3 = activeItems.find(a=>a.slot===3);
   
-  // ✅ Video di slot-2 naik ke slot-1 (tapi di bawah video yang exit)
+  // ✅ Video di slot-2 naik ke slot-1 dengan animasi grow
   if (s2) {
     s2.el.classList.remove('slot-2'); s2.el.classList.add('slot-1');
     s2.el.style.left=pos[1].left+'px'; s2.el.style.top=pos[1].top+'px';
-    s2.el.style.width=pos[1].width+'px'; s2.el.style.height=pos[1].height+'px'; s2.slot=1;
-    // Z-index sementara di bawah video exiting
-    s2.el.style.zIndex = '2';
+    s2.el.style.width=pos[1].width+'px'; s2.el.style.height=pos[1].height+'px';
+    s2.el.style.zIndex = '5'; // Di atas video exit
+    s2.el.classList.add('growing');
+    s2.slot=1;
     const v=s2.el.querySelector('video'); if(v&&!isPaused) v.play().catch(()=>{});
   }
   
@@ -366,45 +371,41 @@ function advanceCarousel(force=false) {
   if (s3) {
     s3.el.classList.remove('slot-3'); s3.el.classList.add('slot-2');
     s3.el.style.left=pos[2].left+'px'; s3.el.style.top=pos[2].top+'px';
-    s3.el.style.width=pos[2].width+'px'; s3.el.style.height=pos[2].height+'px'; s3.slot=2;
-    s3.el.style.zIndex = '1';
+    s3.el.style.width=pos[2].width+'px'; s3.el.style.height=pos[2].height+'px';
+    s3.el.style.zIndex = '2';
+    s3.slot=2;
   }
   
-  // ✅ SIMPAN posisi video yang keluar
+  // ✅ Video di slot-1 FADE OUT di tempatnya (tidak geser, tidak menindih)
   if (s1) {
     const v = s1.el.querySelector('video');
     if (v && !isNaN(v.currentTime)) {
       videoState[s1.fileIndex].currentTime = v.currentTime;
     }
     v?.pause();
-    // ✅ Z-index paling tinggi agar tidak tertindih
-    s1.el.style.zIndex = '100';
+    s1.el.style.zIndex = '10'; // Sementara di atas, tapi cepat fade
+    s1.el.classList.add('exiting');
   }
   
   head = (head + 1) % vLen();
   const newIdx = (head + 2) % vLen();
   const newItem = createVideoElement(newIdx, 3, 'entering');
-  // ✅ Video baru masuk dari belakang (z-index 0)
-  newItem.style.zIndex = '0';
+  newItem.style.zIndex = '0'; // Paling belakang
   container.appendChild(newItem);
   const temp = activeItems.filter(a=>a.slot!==1);
   temp.push({el:newItem, fileIndex:newIdx, slot:3});
   
+  // ✅ Setelah animasi exit selesai (0.5s), hapus video exit
   setTimeout(()=>{
-    // ✅ Video yang exit mendapat animasi
-    if (s1) s1.el.classList.add('exiting');
-    setTimeout(()=>{
-      if (s1) s1.el.remove();
-      temp.forEach(a=>a.el.classList.remove('entering'));
-      // Reset z-index ke normal
-      temp.forEach(a=>{
-        if (a.slot===1) a.el.style.zIndex = '3';
-        else if (a.slot===2) a.el.style.zIndex = '2';
-        else if (a.slot===3) a.el.style.zIndex = '1';
-      });
-      activeItems = temp; isAnimating = false;
-    }, 700);
-  }, 50);
+    if (s1) s1.el.remove();
+    temp.forEach(a=>{
+      a.el.classList.remove('entering', 'growing');
+      if (a.slot===1) a.el.style.zIndex = '3';
+      else if (a.slot===2) a.el.style.zIndex = '2';
+      else if (a.slot===3) a.el.style.zIndex = '1';
+    });
+    activeItems = temp; isAnimating = false;
+  }, 500);
 }
 
 function startRotation() {
@@ -445,7 +446,6 @@ function nextVideo() { advanceCarousel(true); resetRotationTimer(); }
 function prevVideo() { if(isAnimating)return; head=(head-1+vLen())%vLen(); renderVideos(true); resetRotationTimer(); }
 let rT; window.addEventListener('resize', ()=>{ clearTimeout(rT); rT=setTimeout(()=>renderVideos(false),200); });
 
-// ===== PHOTO CAROUSEL =====
 const photoFiles = [
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/1.jpg',
   'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/2.jpg',
@@ -497,7 +497,6 @@ function prevPhoto(){ advancePhoto(-1); resetPhotoRotationTimer(); }
 photoContainer.addEventListener('mouseenter',()=>{pHover=true;updatePhotoPauseState();});
 photoContainer.addEventListener('mouseleave',()=>{pHover=false;updatePhotoPauseState();});
 
-// ===== INIT =====
 renderVideos(false); renderPhotos(false);
 startRotation(); startPhotoRotation();
 </script>
