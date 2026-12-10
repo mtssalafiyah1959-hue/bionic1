@@ -6,24 +6,16 @@
 <title>Saatnya Menjadi Juara Olimpiade</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
-    font-family: 'Georgia', serif;
-    background: #fff;
-    color: #333;
-    max-width: 600px;
-    margin: 0 auto;
-    overflow-x: hidden;
+    font-family: 'Georgia', serif; background: #fff; color: #333;
+    max-width: 600px; margin: 0 auto; overflow-x: hidden;
   }
-
   /* ===== SCROLL REVEAL ===== */
-  .animate-left { opacity: 0; transform: translateX(-80px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-  .animate-right { opacity: 0; transform: translateX(80px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .animate-left { opacity: 0; transform: translateX(-80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .animate-right { opacity: 0; transform: translateX(80px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
   .animate-visible { opacity: 1; transform: translateX(0); }
-  .delay-1 { transition-delay: 0.1s; }
-  .delay-2 { transition-delay: 0.2s; }
-  .delay-3 { transition-delay: 0.3s; }
-  .delay-4 { transition-delay: 0.4s; }
+  .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; } .delay-4 { transition-delay: 0.4s; }
 
   /* ===== LAYOUT ===== */
   .logo-container { width: 100%; padding: 20px; text-align: center; }
@@ -33,272 +25,94 @@
 
   /* ===== VIDEO CAROUSEL - DIAGONAL STACK ===== */
   .video-carousel {
-    position: relative;
-    height: 340px;
-    padding: 10px 15px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 12px;
-    margin: 0 10px;
+    position: relative; height: 340px; padding: 10px 15px; overflow: hidden;
+    background: linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%); border-radius: 12px; margin: 0 10px;
   }
-
   .video-item {
-    position: absolute;
-    cursor: pointer;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 
-      left 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      top 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      height 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.5s ease,
-      transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      box-shadow 0.4s ease;
+    position: absolute; cursor: pointer; overflow: hidden; border-radius: 8px; background: #111;
+    display: flex; align-items: center; justify-content: center;
+    transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1),
+      width .7s cubic-bezier(.4,0,.2,1), height .7s cubic-bezier(.4,0,.2,1),
+      opacity .5s ease, transform .7s cubic-bezier(.4,0,.2,1), box-shadow .4s ease;
   }
-
-  .video-item video {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-
-  .video-item.slot-3 { z-index: 1; box-shadow: 2px 2px 8px rgba(0,0,0,0.15); opacity: 0.75; }
-  .video-item.slot-2 { z-index: 2; box-shadow: 3px 3px 12px rgba(0,0,0,0.2); opacity: 0.9; }
-  .video-item.slot-1 { z-index: 3; box-shadow: 5px 5px 20px rgba(0,0,0,0.3); opacity: 1; border: 3px solid #f5d800; }
-
-  .video-item.exiting {
-    animation: exitDiagonal 0.7s cubic-bezier(0.4, 0, 1, 1) forwards !important;
-    z-index: 4 !important;
-    transition: none !important;
-  }
-  @keyframes exitDiagonal {
-    0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); filter: blur(0); }
-    100% { opacity: 0; transform: translate(80px, -60px) scale(0.85) rotate(5deg); filter: blur(4px); }
-  }
-
-  .video-item.entering {
-    animation: enterDiagonal 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-  @keyframes enterDiagonal {
-    0% { opacity: 0; transform: translate(-60px, 40px) scale(0.9) rotate(-3deg); }
-    100% { opacity: 0.75; transform: translate(0, 0) scale(1) rotate(0deg); }
-  }
-
-  .video-item.slot-1::after {
-    content: ''; position: absolute; top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-    animation: shine 1.5s ease-in-out; pointer-events: none;
-  }
-  @keyframes shine { 0% { left: -100%; } 100% { left: 100%; } }
+  .video-item video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .video-item.slot-3 { z-index:1; box-shadow:2px 2px 8px rgba(0,0,0,.15); opacity:.75; }
+  .video-item.slot-2 { z-index:2; box-shadow:3px 3px 12px rgba(0,0,0,.2); opacity:.9; }
+  .video-item.slot-1 { z-index:3; box-shadow:5px 5px 20px rgba(0,0,0,.3); opacity:1; border:3px solid #f5d800; }
+  .video-item.exiting { animation: exitDiagonal .7s cubic-bezier(.4,0,1,1) forwards !important; z-index:4 !important; transition:none !important; }
+  @keyframes exitDiagonal { 0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:translate(80px,-60px) scale(.85) rotate(5deg);filter:blur(4px);} }
+  .video-item.entering { animation: enterDiagonal .7s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes enterDiagonal { 0%{opacity:0;transform:translate(-60px,40px) scale(.9) rotate(-3deg);} 100%{opacity:.75;transform:translate(0,0) scale(1) rotate(0);} }
+  .video-item.slot-1::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); animation:shine 1.5s ease-in-out; pointer-events:none; }
+  @keyframes shine { 0%{left:-100%;} 100%{left:100%;} }
 
   /* ===== PROGRESS BAR ===== */
-  .progress-wrapper {
-    width: 260px; height: 4px; background: #e0e0e0;
-    border-radius: 2px; margin: 12px auto 0; overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, #f5d800, #2a2d7a);
-    border-radius: 2px; transition: width 0.1s linear;
-  }
-  .progress-wrapper.paused .progress-bar {
-    background: linear-gradient(90deg, #ff6b6b, #c92a2a);
-  }
+  .progress-wrapper { width:260px; height:4px; background:#e0e0e0; border-radius:2px; margin:12px auto 0; overflow:hidden; }
+  .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#f5d800,#2a2d7a); border-radius:2px; transition:width .1s linear; }
+  .progress-wrapper.paused .progress-bar { background:linear-gradient(90deg,#ff6b6b,#c92a2a); }
 
-  /* ===== BADGE PAUSED ===== */
-  .paused-badge {
-    position: absolute; top: 8px; right: 8px;
-    background: rgba(201, 42, 42, 0.95); color: #fff;
-    padding: 4px 12px; border-radius: 20px; font-size: 0.75em;
-    font-weight: bold; letter-spacing: 1px; z-index: 20;
-    display: none; animation: pulse 1.2s ease-in-out infinite; pointer-events: none;
-  }
-  .paused-badge.show { display: flex; align-items: center; gap: 5px; }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.7; transform: scale(0.95); }
-  }
-
-  /* ===== OVERLAY PLAY ===== */
-  .play-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.4);
-    display: none; align-items: center; justify-content: center;
-    z-index: 5; pointer-events: none;
-  }
-  .play-overlay.show { display: flex; }
-  .play-overlay svg { width: 60px; height: 60px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+  .paused-badge { position:absolute; top:8px; right:8px; background:rgba(201,42,42,.95); color:#fff;
+    padding:4px 12px; border-radius:20px; font-size:.75em; font-weight:bold; letter-spacing:1px; z-index:20;
+    display:none; animation:pulse 1.2s ease-in-out infinite; pointer-events:none; }
+  .paused-badge.show { display:flex; align-items:center; gap:5px; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.7;transform:scale(.95);} }
+  .play-overlay { position:absolute; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:5; pointer-events:none; }
+  .play-overlay.show { display:flex; }
+  .play-overlay svg { width:60px; height:60px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
 
   /* ===== CONTROLS ===== */
-  .video-controls {
-    display: flex; justify-content: center; align-items: center;
-    gap: 15px; padding: 10px 30px 15px;
-  }
-  .arrow-btn, .pause-btn {
-    width: 45px; height: 45px; border-radius: 50%;
-    background: #f5d800; border: none;
-    font-size: 1.5em; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.2s, background 0.3s; color: #222;
-  }
-  .arrow-btn:hover, .pause-btn:hover { transform: scale(1.1); }
-  .pause-btn {
-    background: #2a2d7a; color: #fff;
-    width: 55px; height: 55px;
-    box-shadow: 0 4px 12px rgba(42,45,122,0.4);
-  }
-  .pause-btn.paused {
-    background: #c92a2a;
-    box-shadow: 0 4px 12px rgba(201,42,42,0.5);
-    animation: pulse 1.5s ease-in-out infinite;
-  }
-  .pause-btn svg { width: 22px; height: 22px; }
+  .video-controls { display:flex; justify-content:center; align-items:center; gap:15px; padding:10px 30px 15px; }
+  .arrow-btn, .pause-btn { width:45px; height:45px; border-radius:50%; background:#f5d800; border:none;
+    font-size:1.5em; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:transform .2s, background .3s; color:#222; }
+  .arrow-btn:hover, .pause-btn:hover { transform:scale(1.1); }
+  .pause-btn { background:#2a2d7a; color:#fff; width:55px; height:55px; box-shadow:0 4px 12px rgba(42,45,122,.4); }
+  .pause-btn.paused { background:#c92a2a; box-shadow:0 4px 12px rgba(201,42,42,.5); animation:pulse 1.5s ease-in-out infinite; }
+  .pause-btn svg { width:22px; height:22px; }
 
-  .daftar-btn {
-    display: inline-block; background: #f5d800; color: #222;
-    padding: 12px 30px; border-radius: 30px; font-style: italic;
-    font-size: 1.2em; font-weight: bold; margin: 10px 20px;
-    cursor: pointer; border: none;
-  }
+  .daftar-btn { display:inline-block; background:#f5d800; color:#222; padding:12px 30px; border-radius:30px;
+    font-style:italic; font-size:1.2em; font-weight:bold; margin:10px 20px; cursor:pointer; border:none; }
+  .history-section { background:#2a2d7a; color:#fff; padding:25px; font-style:italic; font-size:1.05em; line-height:1.6; }
+  .curriculum-section { padding:25px; font-style:italic; font-size:1.05em; line-height:1.7; color:#333; }
+  .champion-title { padding:10px 25px 15px; font-style:italic; font-size:1.3em; color:#333; }
 
-  .history-section { background: #2a2d7a; color: #fff; padding: 25px; font-style: italic; font-size: 1.05em; line-height: 1.6; }
-  .curriculum-section { padding: 25px; font-style: italic; font-size: 1.05em; line-height: 1.7; color: #333; }
-  .champion-title { padding: 10px 25px 15px; font-style: italic; font-size: 1.3em; color: #333; }
+  /* ===== PHOTO CAROUSEL ===== */
+  .photo-carousel-container { position:relative; padding:10px 15px 20px; overflow:hidden; }
+  .photo-carousel { position:relative; width:280px; height:280px; margin:0 auto; border-radius:12px;
+    overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.15); background:#f5f5f5; }
+  .photo-item { position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  .photo-item img { width:100%; height:100%; object-fit:cover; }
+  .photo-item.exiting { animation:photoExit .6s cubic-bezier(.4,0,1,1) forwards; z-index:2; }
+  @keyframes photoExit { 0%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} 100%{opacity:0;transform:scale(.8) rotate(-5deg);filter:blur(3px);} }
+  .photo-item.entering { animation:photoEnter .6s cubic-bezier(.4,0,.2,1) forwards; z-index:3; }
+  @keyframes photoEnter { 0%{opacity:0;transform:scale(1.1) rotate(3deg);filter:blur(2px);} 100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);} }
+  .photo-counter { position:absolute; bottom:12px; right:12px; background:rgba(42,45,122,.9); color:#fff;
+    padding:6px 14px; border-radius:20px; font-size:.85em; font-weight:bold; z-index:10; backdrop-filter:blur(10px); }
+  .photo-progress-wrapper { width:280px; height:4px; background:#e0e0e0; border-radius:2px; margin:12px auto 0; overflow:hidden; }
+  .photo-progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#f5d800,#2a2d7a); border-radius:2px; transition:width .1s linear; }
+  .photo-progress-wrapper.paused .photo-progress-bar { background:linear-gradient(90deg,#ff6b6b,#c92a2a); }
+  .photo-arrows { display:flex; justify-content:center; gap:15px; padding:15px 0 20px; }
 
-  /* ===== PHOTO CAROUSEL - ANIMATED ===== */
-  .photo-carousel-container {
-    position: relative;
-    padding: 10px 15px 20px;
-    overflow: hidden;
-  }
+  .info-buttons { display:flex; flex-direction:column; gap:12px; padding:10px 20px 25px; }
+  .info-btn { background:#f5d800; color:#222; padding:16px 25px; border-radius:30px; font-style:italic;
+    font-size:1.1em; font-weight:bold; border:none; cursor:pointer; text-align:left; transition:transform .2s; }
+  .info-btn:hover { transform:scale(1.02); }
+  .social-icons { display:flex; justify-content:center; gap:20px; padding:10px 20px 30px; }
+  .social-icons a { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:12px; transition:transform .2s; }
+  .social-icons a:hover { transform:scale(1.15); }
+  .social-icons svg { width:45px; height:45px; }
 
-  .photo-carousel {
-    position: relative;
-    width: 280px;
-    height: 280px;
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    background: #f5f5f5;
-  }
-
-  .photo-item {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .photo-item img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-  }
-
-  /* Animasi foto keluar */
-  .photo-item.exiting {
-    animation: photoExit 0.6s cubic-bezier(0.4, 0, 1, 1) forwards;
-    z-index: 2;
-  }
-  @keyframes photoExit {
-    0% {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-      filter: blur(0);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(0.8) rotate(-5deg);
-      filter: blur(3px);
-    }
-  }
-
-  /* Animasi foto masuk */
-  .photo-item.entering {
-    animation: photoEnter 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    z-index: 3;
-  }
-  @keyframes photoEnter {
-    0% {
-      opacity: 0;
-      transform: scale(1.1) rotate(3deg);
-      filter: blur(2px);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-      filter: blur(0);
-    }
-  }
-
-  /* Photo counter badge */
-  .photo-counter {
-    position: absolute;
-    bottom: 12px; right: 12px;
-    background: rgba(42, 45, 122, 0.9);
-    color: #fff;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.85em;
-    font-weight: bold;
-    z-index: 10;
-    backdrop-filter: blur(10px);
-  }
-
-  .photo-progress-wrapper {
-    width: 280px;
-    height: 4px;
-    background: #e0e0e0;
-    border-radius: 2px;
-    margin: 12px auto 0;
-    overflow: hidden;
-  }
-  .photo-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #f5d800, #2a2d7a);
-    border-radius: 2px;
-    transition: width 0.1s linear;
-  }
-  .photo-progress-wrapper.paused .photo-progress-bar {
-    background: linear-gradient(90deg, #ff6b6b, #c92a2a);
-  }
-
-  .photo-arrows {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    padding: 15px 0 20px;
-  }
-
-  .info-buttons { display: flex; flex-direction: column; gap: 12px; padding: 10px 20px 25px; }
-  .info-btn {
-    background: #f5d800; color: #222; padding: 16px 25px; border-radius: 30px;
-    font-style: italic; font-size: 1.1em; font-weight: bold; border: none;
-    cursor: pointer; text-align: left; transition: transform 0.2s;
-  }
-  .info-btn:hover { transform: scale(1.02); }
-
-  .social-icons { display: flex; justify-content: center; gap: 20px; padding: 10px 20px 30px; }
-  .social-icons a { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 12px; transition: transform 0.2s; }
-  .social-icons a:hover { transform: scale(1.15); }
-  .social-icons svg { width: 45px; height: 45px; }
-
-  @media (max-width: 400px) {
-    .progress-wrapper, .photo-progress-wrapper { width: 200px; }
-    .photo-carousel { width: 220px; height: 220px; }
-    .main-title { font-size: 1.7em; }
+  @media (max-width:400px) {
+    .progress-wrapper, .photo-progress-wrapper { width:200px; }
+    .photo-carousel { width:220px; height:220px; }
+    .main-title { font-size:1.7em; }
   }
 </style>
 </head>
 <body>
 
-<div class="logo-container"><img src="/logo.png" alt="Logo"></div>
+<div class="logo-container"><img src="https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/logo.png" alt="Logo"></div>
 
 <h1 class="main-title animate-left">Saatnya<br>Menjadi Juara<br>Olimpiade</h1>
 
@@ -340,10 +154,9 @@
   <p class="champion-title animate-right delay-4"><em>Sang Juara dari Mts Salafiyah</em></p>
 </div>
 
-<!-- Photo Carousel dengan Animasi -->
 <div class="photo-carousel-container animate-left delay-2">
   <div class="photo-carousel" id="photoCarousel"></div>
-  <div class="photo-counter" id="photoCounter">1 / 11</div>
+  <div class="photo-counter" id="photoCounter">1 / 10</div>
 </div>
 
 <div class="photo-progress-wrapper animate-left delay-2" id="photoProgressWrapper">
@@ -376,10 +189,7 @@
 // ===== SCROLL REVEAL =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animate-visible');
-      observer.unobserve(entry.target);
-    }
+    if (entry.isIntersecting) { entry.target.classList.add('animate-visible'); observer.unobserve(entry.target); }
   });
 }, { threshold: 0.15 });
 document.querySelectorAll('.animate-left, .animate-right').forEach(el => observer.observe(el));
@@ -387,18 +197,10 @@ document.querySelectorAll('.animate-left, .animate-right').forEach(el => observe
 // ===== VIDEO CAROUSEL =====
 const videoFiles = ['vidio/1.mp4','vidio/2.mp4','vidio/3.mp4','vidio/4.mp4','vidio/5.mp4','vidio/6.mp4'];
 const VIDEO_ROTATION_DURATION = 2000;
-
-let queue = [0, 1, 2, 3, 4, 5];
+let queue = [0,1,2,3,4,5];
 let activeItems = [];
-let isAnimating = false;
-let isPaused = false;
-let isHovering = false;
-let userPaused = false;
-
-let rotationStart = 0;
-let remainingTime = VIDEO_ROTATION_DURATION;
-let rotationTimer = null;
-let rafId = null;
+let isAnimating = false, isPaused = false, isHovering = false, userPaused = false;
+let rotationStart = 0, remainingTime = VIDEO_ROTATION_DURATION, rotationTimer = null, rafId = null;
 
 const container = document.getElementById('videoCarousel');
 const progressBar = document.getElementById('progressBar');
@@ -409,256 +211,149 @@ const playIcon = document.getElementById('playIcon');
 const pausedBadge = document.getElementById('pausedBadge');
 
 function getSlotPositions() {
-  const cw = container.clientWidth;
-  const ch = container.clientHeight;
+  const cw = container.clientWidth, ch = container.clientHeight;
   const isMobile = cw < 400;
-  const baseW = isMobile ? 140 : 180;
-  const baseH = isMobile ? 180 : 230;
-  const offsetX = isMobile ? 50 : 70;
-  const offsetY = isMobile ? 35 : 50;
-  
-  const s3 = { width: baseW * 0.85, height: baseH * 0.85, left: 20, top: ch - baseH * 0.85 - 20 };
-  const s2 = { width: baseW * 0.95, height: baseH * 0.95, left: s3.left + offsetX, top: s3.top - offsetY };
-  const s1 = { width: baseW, height: baseH, left: s2.left + offsetX, top: s2.top - offsetY };
-  
-  return { 1: s1, 2: s2, 3: s3 };
+  const baseW = isMobile ? 140 : 180, baseH = isMobile ? 180 : 230;
+  const offsetX = isMobile ? 50 : 70, offsetY = isMobile ? 35 : 50;
+  const s3 = { width: baseW*0.85, height: baseH*0.85, left: 20, top: ch - baseH*0.85 - 20 };
+  const s2 = { width: baseW*0.95, height: baseH*0.95, left: s3.left+offsetX, top: s3.top-offsetY };
+  const s1 = { width: baseW, height: baseH, left: s2.left+offsetX, top: s2.top-offsetY };
+  return { 1:s1, 2:s2, 3:s3 };
 }
-
 function createVideoElement(fileIndex, slot, animClass = '') {
   const div = document.createElement('div');
   div.className = 'video-item slot-' + slot + (animClass ? ' ' + animClass : '');
-  div.dataset.fileIndex = fileIndex;
-  div.dataset.slot = slot;
-  
+  div.dataset.fileIndex = fileIndex; div.dataset.slot = slot;
   const pos = getSlotPositions()[slot];
-  div.style.left = pos.left + 'px';
-  div.style.top = pos.top + 'px';
-  div.style.width = pos.width + 'px';
-  div.style.height = pos.height + 'px';
-  
+  div.style.left = pos.left+'px'; div.style.top = pos.top+'px';
+  div.style.width = pos.width+'px'; div.style.height = pos.height+'px';
   const video = document.createElement('video');
-  video.src = videoFiles[fileIndex];
-  video.muted = true; video.loop = true; video.playsInline = true;
+  video.src = videoFiles[fileIndex]; video.muted = true; video.loop = true; video.playsInline = true;
   div.appendChild(video);
-  
   if (slot === 1) {
     const overlay = document.createElement('div');
     overlay.className = 'play-overlay' + (isPaused ? ' show' : '');
     overlay.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
     div.appendChild(overlay);
   }
-  
   div.addEventListener('click', function() {
     if (isAnimating) return;
     const currentSlot = parseInt(this.dataset.slot);
-    if (currentSlot === 1) {
-      userPaused = !userPaused;
-      updatePauseState();
-    } else {
+    if (currentSlot === 1) { userPaused = !userPaused; updatePauseState(); }
+    else {
       const fileIdx = parseInt(this.dataset.fileIndex);
       const qIdx = queue.indexOf(fileIdx);
-      if (qIdx > 0) {
-        queue.splice(qIdx, 1);
-        queue.unshift(fileIdx);
-        advanceCarousel(true);
-        resetRotationTimer();
-      }
+      if (qIdx > 0) { queue.splice(qIdx,1); queue.unshift(fileIdx); advanceCarousel(true); resetRotationTimer(); }
     }
   });
   return div;
 }
-
 function renderVideos(withAnimation = false) {
   const badge = document.getElementById('pausedBadge');
   container.querySelectorAll('.video-item').forEach(item => item.remove());
   container.appendChild(badge);
-  
   activeItems = [];
   for (let i = 0; i < 3; i++) {
-    const slot = 3 - i;
-    const fileIndex = queue[i];
+    const slot = 3 - i, fileIndex = queue[i];
     const animClass = withAnimation && slot === 3 ? 'entering' : '';
     const el = createVideoElement(fileIndex, slot, animClass);
     container.appendChild(el);
     activeItems.push({ el, fileIndex, slot });
   }
-  
   const mainItem = activeItems.find(a => a.slot === 1);
-  if (mainItem) {
-    const vid = mainItem.el.querySelector('video');
-    if (vid) isPaused ? vid.pause() : vid.play().catch(() => {});
-  }
-  activeItems.filter(a => a.slot !== 1).forEach(a => {
-    const vid = a.el.querySelector('video');
-    if (vid) vid.pause();
-  });
+  if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) isPaused ? vid.pause() : vid.play().catch(()=>{}); }
+  activeItems.filter(a => a.slot !== 1).forEach(a => { const vid = a.el.querySelector('video'); if (vid) vid.pause(); });
 }
-
 function advanceCarousel(forceAnimation = false) {
   if (isAnimating && !forceAnimation) return;
   isAnimating = true;
-  
   const positions = getSlotPositions();
   const itemSlot1 = activeItems.find(a => a.slot === 1);
   const itemSlot2 = activeItems.find(a => a.slot === 2);
   const itemSlot3 = activeItems.find(a => a.slot === 3);
-  
   if (itemSlot2) {
-    itemSlot2.el.classList.remove('slot-2');
-    itemSlot2.el.classList.add('slot-1');
-    itemSlot2.el.style.left = positions[1].left + 'px';
-    itemSlot2.el.style.top = positions[1].top + 'px';
-    itemSlot2.el.style.width = positions[1].width + 'px';
-    itemSlot2.el.style.height = positions[1].height + 'px';
+    itemSlot2.el.classList.remove('slot-2'); itemSlot2.el.classList.add('slot-1');
+    itemSlot2.el.style.left = positions[1].left+'px'; itemSlot2.el.style.top = positions[1].top+'px';
+    itemSlot2.el.style.width = positions[1].width+'px'; itemSlot2.el.style.height = positions[1].height+'px';
     itemSlot2.slot = 1;
-    const vid = itemSlot2.el.querySelector('video');
-    if (vid && !isPaused) vid.play().catch(() => {});
+    const vid = itemSlot2.el.querySelector('video'); if (vid && !isPaused) vid.play().catch(()=>{});
   }
-  
   if (itemSlot3) {
-    itemSlot3.el.classList.remove('slot-3');
-    itemSlot3.el.classList.add('slot-2');
-    itemSlot3.el.style.left = positions[2].left + 'px';
-    itemSlot3.el.style.top = positions[2].top + 'px';
-    itemSlot3.el.style.width = positions[2].width + 'px';
-    itemSlot3.el.style.height = positions[2].height + 'px';
+    itemSlot3.el.classList.remove('slot-3'); itemSlot3.el.classList.add('slot-2');
+    itemSlot3.el.style.left = positions[2].left+'px'; itemSlot3.el.style.top = positions[2].top+'px';
+    itemSlot3.el.style.width = positions[2].width+'px'; itemSlot3.el.style.height = positions[2].height+'px';
     itemSlot3.slot = 2;
   }
-  
-  const nextFileIndex = queue[3] !== undefined ? queue[3] : (queue[queue.length - 1] + 1) % videoFiles.length;
-  queue.shift();
-  queue.push(nextFileIndex);
-  
+  const nextFileIndex = queue[3] !== undefined ? queue[3] : (queue[queue.length-1]+1) % videoFiles.length;
+  queue.shift(); queue.push(nextFileIndex);
   const newItem = createVideoElement(nextFileIndex, 3, 'entering');
   container.appendChild(newItem);
-  
   let tempActive = activeItems.filter(a => a.slot !== 1);
   tempActive.push({ el: newItem, fileIndex: nextFileIndex, slot: 3 });
-  
   setTimeout(() => {
     if (itemSlot1) itemSlot1.el.classList.add('exiting');
-    
     setTimeout(() => {
       if (itemSlot1) itemSlot1.el.remove();
       tempActive.forEach(a => a.el.classList.remove('entering'));
-      activeItems = tempActive;
-      isAnimating = false;
+      activeItems = tempActive; isAnimating = false;
     }, 700);
   }, 50);
 }
-
 function startRotation() {
   if (isPaused) return;
-  rotationStart = Date.now();
-  clearTimeout(rotationTimer);
-  rotationTimer = setTimeout(() => {
-    advanceCarousel();
-    remainingTime = VIDEO_ROTATION_DURATION;
-    startRotation();
-  }, remainingTime);
+  rotationStart = Date.now(); clearTimeout(rotationTimer);
+  rotationTimer = setTimeout(() => { advanceCarousel(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }, remainingTime);
   startProgressAnimation();
 }
-
 function stopRotation() {
-  clearTimeout(rotationTimer);
-  cancelAnimationFrame(rafId);
-  if (rotationStart > 0) {
-    remainingTime -= (Date.now() - rotationStart);
-    if (remainingTime < 0) remainingTime = 0;
-  }
+  clearTimeout(rotationTimer); cancelAnimationFrame(rafId);
+  if (rotationStart > 0) { remainingTime -= (Date.now()-rotationStart); if (remainingTime < 0) remainingTime = 0; }
   rotationStart = 0;
 }
-
-function resetRotationTimer() {
-  stopRotation();
-  remainingTime = VIDEO_ROTATION_DURATION;
-  startRotation();
-}
-
+function resetRotationTimer() { stopRotation(); remainingTime = VIDEO_ROTATION_DURATION; startRotation(); }
 function startProgressAnimation() {
   cancelAnimationFrame(rafId);
-  const tick = () => {
-    if (isPaused) return;
-    const elapsed = Date.now() - rotationStart;
-    const progress = Math.min((elapsed / VIDEO_ROTATION_DURATION) * 100, 100);
-    progressBar.style.width = progress + '%';
-    if (progress < 100) rafId = requestAnimationFrame(tick);
-  };
+  const tick = () => { if (isPaused) return; const e = Date.now()-rotationStart; const p = Math.min((e/VIDEO_ROTATION_DURATION)*100,100); progressBar.style.width = p+'%'; if (p<100) rafId = requestAnimationFrame(tick); };
   rafId = requestAnimationFrame(tick);
 }
-
 function updatePauseState() {
-  const shouldPause = userPaused || isHovering;
-  const wasPaused = isPaused;
-  isPaused = shouldPause;
-  
+  const shouldPause = userPaused || isHovering; const wasPaused = isPaused; isPaused = shouldPause;
   if (isPaused && !wasPaused) {
-    stopRotation();
-    pauseIcon.style.display = 'none';
-    playIcon.style.display = 'block';
-    pauseBtn.classList.add('paused');
-    pausedBadge.classList.add('show');
-    progressWrapper.classList.add('paused');
+    stopRotation(); pauseIcon.style.display='none'; playIcon.style.display='block';
+    pauseBtn.classList.add('paused'); pausedBadge.classList.add('show'); progressWrapper.classList.add('paused');
     const mainItem = activeItems.find(a => a.slot === 1);
-    if (mainItem) {
-      const vid = mainItem.el.querySelector('video');
-      if (vid) vid.pause();
-      const overlay = mainItem.el.querySelector('.play-overlay');
-      if (overlay) overlay.classList.add('show');
-    }
+    if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.pause(); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.add('show'); }
   } else if (!isPaused && wasPaused) {
-    startRotation();
-    pauseIcon.style.display = 'block';
-    playIcon.style.display = 'none';
-    pauseBtn.classList.remove('paused');
-    pausedBadge.classList.remove('show');
-    progressWrapper.classList.remove('paused');
+    startRotation(); pauseIcon.style.display='block'; playIcon.style.display='none';
+    pauseBtn.classList.remove('paused'); pausedBadge.classList.remove('show'); progressWrapper.classList.remove('paused');
     const mainItem = activeItems.find(a => a.slot === 1);
-    if (mainItem) {
-      const vid = mainItem.el.querySelector('video');
-      if (vid) vid.play().catch(() => {});
-      const overlay = mainItem.el.querySelector('.play-overlay');
-      if (overlay) overlay.classList.remove('show');
-    }
+    if (mainItem) { const vid = mainItem.el.querySelector('video'); if (vid) vid.play().catch(()=>{}); const ov = mainItem.el.querySelector('.play-overlay'); if (ov) ov.classList.remove('show'); }
   }
 }
-
 function togglePause() { userPaused = !userPaused; updatePauseState(); }
-
 container.addEventListener('mouseenter', () => { isHovering = true; updatePauseState(); });
 container.addEventListener('mouseleave', () => { isHovering = false; updatePauseState(); });
-document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); togglePause(); }
-});
-
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); togglePause(); } });
 function nextVideo() { advanceCarousel(true); resetRotationTimer(); }
-function prevVideo() {
-  if (isAnimating) return;
-  const last = queue.pop(); queue.unshift(last);
-  renderVideos(true); resetRotationTimer();
-}
+function prevVideo() { if (isAnimating) return; const last = queue.pop(); queue.unshift(last); renderVideos(true); resetRotationTimer(); }
+let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => renderVideos(false), 200); });
 
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => renderVideos(false), 200);
-});
-
-// ===== PHOTO CAROUSEL DENGAN ANIMASI =====
-const photoFiles = [];
-for (let i = 1; i <= 11; i++) photoFiles.push('foto/' + i + '.png');
+// ===== PHOTO CAROUSEL (URL RAW GITHUB - 10 FOTO) =====
+const photoFiles = [
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/1.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/2.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/3.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/4.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/5.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/6.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/8.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/9.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/10.jpg',
+  'https://raw.githubusercontent.com/mtssalafiyah1959-hue/bionic1/main/foto/11.jpg'
+];
 const PHOTO_ROTATION_DURATION = 2000;
-
-let photoIndex = 0;
-let photoIsAnimating = false;
-let photoIsPaused = false;
-let photoIsHovering = false;
-let photoUserPaused = false;
-
-let photoRotationStart = 0;
-let photoRemainingTime = PHOTO_ROTATION_DURATION;
-let photoRotationTimer = null;
-let photoRafId = null;
+let photoIndex = 0, photoIsAnimating = false, photoIsPaused = false, photoIsHovering = false, photoUserPaused = false;
+let photoRotationStart = 0, photoRemainingTime = PHOTO_ROTATION_DURATION, photoRotationTimer = null, photoRafId = null;
 
 const photoContainer = document.getElementById('photoCarousel');
 const photoCounter = document.getElementById('photoCounter');
@@ -674,132 +369,60 @@ function createPhotoElement(index, animClass = '') {
   const img = document.createElement('img');
   img.src = photoFiles[index % photoFiles.length];
   img.alt = 'Foto ' + (index + 1);
+  img.loading = 'lazy';
   div.appendChild(img);
   return div;
 }
-
-function updatePhotoCounter() {
-  photoCounter.textContent = (photoIndex + 1) + ' / ' + photoFiles.length;
-}
-
+function updatePhotoCounter() { photoCounter.textContent = (photoIndex + 1) + ' / ' + photoFiles.length; }
 function renderPhotos(withAnimation = false) {
   photoContainer.innerHTML = '';
   const photo = createPhotoElement(photoIndex, withAnimation ? 'entering' : '');
   photoContainer.appendChild(photo);
   updatePhotoCounter();
 }
-
 function advancePhoto(direction = 1) {
   if (photoIsAnimating) return;
   photoIsAnimating = true;
-  
   const currentPhoto = photoContainer.querySelector('.photo-item');
-  
-  // Tambahkan animasi keluar ke foto saat ini
-  if (currentPhoto) {
-    currentPhoto.classList.add('exiting');
-  }
-  
-  // Update index
+  if (currentPhoto) currentPhoto.classList.add('exiting');
   photoIndex = (photoIndex + direction + photoFiles.length) % photoFiles.length;
-  
-  // Buat foto baru dengan animasi masuk
   const newPhoto = createPhotoElement(photoIndex, 'entering');
   photoContainer.appendChild(newPhoto);
-  
-  // Hapus foto lama setelah animasi selesai
-  setTimeout(() => {
-    if (currentPhoto) currentPhoto.remove();
-    photoIsAnimating = false;
-  }, 600);
-  
+  setTimeout(() => { if (currentPhoto) currentPhoto.remove(); photoIsAnimating = false; }, 600);
   updatePhotoCounter();
 }
-
 function startPhotoRotation() {
   if (photoIsPaused) return;
-  photoRotationStart = Date.now();
-  clearTimeout(photoRotationTimer);
-  photoRotationTimer = setTimeout(() => {
-    advancePhoto(1);
-    photoRemainingTime = PHOTO_ROTATION_DURATION;
-    startPhotoRotation();
-  }, photoRemainingTime);
+  photoRotationStart = Date.now(); clearTimeout(photoRotationTimer);
+  photoRotationTimer = setTimeout(() => { advancePhoto(1); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }, photoRemainingTime);
   startPhotoProgressAnimation();
 }
-
 function stopPhotoRotation() {
-  clearTimeout(photoRotationTimer);
-  cancelAnimationFrame(photoRafId);
-  if (photoRotationStart > 0) {
-    photoRemainingTime -= (Date.now() - photoRotationStart);
-    if (photoRemainingTime < 0) photoRemainingTime = 0;
-  }
+  clearTimeout(photoRotationTimer); cancelAnimationFrame(photoRafId);
+  if (photoRotationStart > 0) { photoRemainingTime -= (Date.now()-photoRotationStart); if (photoRemainingTime < 0) photoRemainingTime = 0; }
   photoRotationStart = 0;
 }
-
-function resetPhotoRotationTimer() {
-  stopPhotoRotation();
-  photoRemainingTime = PHOTO_ROTATION_DURATION;
-  startPhotoRotation();
-}
-
+function resetPhotoRotationTimer() { stopPhotoRotation(); photoRemainingTime = PHOTO_ROTATION_DURATION; startPhotoRotation(); }
 function startPhotoProgressAnimation() {
   cancelAnimationFrame(photoRafId);
-  const tick = () => {
-    if (photoIsPaused) return;
-    const elapsed = Date.now() - photoRotationStart;
-    const progress = Math.min((elapsed / PHOTO_ROTATION_DURATION) * 100, 100);
-    photoProgressBar.style.width = progress + '%';
-    if (progress < 100) photoRafId = requestAnimationFrame(tick);
-  };
+  const tick = () => { if (photoIsPaused) return; const e = Date.now()-photoRotationStart; const p = Math.min((e/PHOTO_ROTATION_DURATION)*100,100); photoProgressBar.style.width = p+'%'; if (p<100) photoRafId = requestAnimationFrame(tick); };
   photoRafId = requestAnimationFrame(tick);
 }
-
 function updatePhotoPauseState() {
-  const shouldPause = photoUserPaused || photoIsHovering;
-  const wasPaused = photoIsPaused;
-  photoIsPaused = shouldPause;
-  
+  const shouldPause = photoUserPaused || photoIsHovering; const wasPaused = photoIsPaused; photoIsPaused = shouldPause;
   if (photoIsPaused && !wasPaused) {
-    stopPhotoRotation();
-    photoPauseIcon.style.display = 'none';
-    photoPlayIcon.style.display = 'block';
-    photoPauseBtn.classList.add('paused');
-    photoProgressWrapper.classList.add('paused');
+    stopPhotoRotation(); photoPauseIcon.style.display='none'; photoPlayIcon.style.display='block';
+    photoPauseBtn.classList.add('paused'); photoProgressWrapper.classList.add('paused');
   } else if (!photoIsPaused && wasPaused) {
-    startPhotoRotation();
-    photoPauseIcon.style.display = 'block';
-    photoPlayIcon.style.display = 'none';
-    photoPauseBtn.classList.remove('paused');
-    photoProgressWrapper.classList.remove('paused');
+    startPhotoRotation(); photoPauseIcon.style.display='block'; photoPlayIcon.style.display='none';
+    photoPauseBtn.classList.remove('paused'); photoProgressWrapper.classList.remove('paused');
   }
 }
-
-function togglePhotoPause() {
-  photoUserPaused = !photoUserPaused;
-  updatePhotoPauseState();
-}
-
-function nextPhoto() {
-  advancePhoto(1);
-  resetPhotoRotationTimer();
-}
-
-function prevPhoto() {
-  advancePhoto(-1);
-  resetPhotoRotationTimer();
-}
-
-// Hover pause untuk foto
-photoContainer.addEventListener('mouseenter', () => {
-  photoIsHovering = true;
-  updatePhotoPauseState();
-});
-photoContainer.addEventListener('mouseleave', () => {
-  photoIsHovering = false;
-  updatePhotoPauseState();
-});
+function togglePhotoPause() { photoUserPaused = !photoUserPaused; updatePhotoPauseState(); }
+function nextPhoto() { advancePhoto(1); resetPhotoRotationTimer(); }
+function prevPhoto() { advancePhoto(-1); resetPhotoRotationTimer(); }
+photoContainer.addEventListener('mouseenter', () => { photoIsHovering = true; updatePhotoPauseState(); });
+photoContainer.addEventListener('mouseleave', () => { photoIsHovering = false; updatePhotoPauseState(); });
 
 // ===== INIT =====
 renderVideos(false);
